@@ -17,7 +17,7 @@ return new class extends Migration
             $table->date('exitDate');
             $table->integer('days');
             $table->foreignId('user_id')->constrained();
-            $table->foreignId('propertie_id')->constrained();
+            $table->foreignId('property_id')->constrained();
             $table->timestamps();
         });
     }
