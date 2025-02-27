@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('rents', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('property_id')->constrained();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();;
+            $table->foreignId('property_id')->constrained()->cascadeOnDelete();;
             $table->date('entryDate');
             $table->date('exitDate');
             $table->integer('days');
