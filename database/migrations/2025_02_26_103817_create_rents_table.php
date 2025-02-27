@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('rents', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained();
+            $table->foreignId('property_id')->constrained();
             $table->date('entryDate');
             $table->date('exitDate');
             $table->integer('days');
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('propertie_id')->constrained();
+            $table->float('total_price');
+            $table->string('status');
             $table->timestamps();
         });
     }
