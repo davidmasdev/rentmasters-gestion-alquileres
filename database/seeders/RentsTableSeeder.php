@@ -14,8 +14,8 @@ class RentsTableSeeder extends Seeder
 
         // Create 30 rentals, some past and some future
         for ($i = 1; $i <= 30; $i++) {
-            $clientId = rand(7, 16); // Client IDs (7-16)
-            $propertyId = rand(1, 20); // Property IDs (1-20)
+            $clientId = rand(2, 6); // Client IDs (2-6)
+            $propertyId = rand(1, 10); // Property IDs (1-10)
             $days = rand(1, 14);
 
             // Random dates in the last 6 months and next 6 months
@@ -28,7 +28,6 @@ class RentsTableSeeder extends Seeder
             $totalPrice = $nightPrice * $days;
 
             DB::table('rents')->insert([
-                'id' => $i,
                 'user_id' => $clientId,
                 'property_id' => $propertyId,
                 'entryDate' => $checkin_date,

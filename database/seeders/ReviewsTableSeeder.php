@@ -20,35 +20,35 @@ class ReviewsTableSeeder extends Seeder
         $reviews = [
             [
                 'user_id' => 1, // User identifier
-                'property_id' => 101, // Property identifier
+                'property_id' => 1, // Property identifier
                 'comment' => 'Excellent apartment, perfect location and very well equipped.',
                 'rating' => 4.8,
                 'date' => Carbon::now()->subDays(5)
             ],
             [
                 'user_id' => 2,
-                'property_id' => 205, 
+                'property_id' => 2, 
                 'comment' => 'Good property, but needs some minor improvements.',
                 'rating' => 3.5,
                 'date' => Carbon::now()->subDays(12)
             ],
             [
                 'user_id' => 3,
-                'property_id' => 302,
+                'property_id' => 3,
                 'comment' => 'An incredible place, exceeds all expectations. Totally recommended.',
                 'rating' => 5.0,
                 'date' => Carbon::now()->subDays(3)
             ],
             [
                 'user_id' => 4,
-                'property_id' => 155,
+                'property_id' => 4,
                 'comment' => 'Correct location, but maintenance could be improved.',
                 'rating' => 2.7,
                 'date' => Carbon::now()->subDays(20)
             ],
             [
                 'user_id' => 5,
-                'property_id' => 210,
+                'property_id' => 5,
                 'comment' => 'Very good experience, I would definitely rent again.',
                 'rating' => 4.5,
                 'date' => Carbon::now()->subDays(8)

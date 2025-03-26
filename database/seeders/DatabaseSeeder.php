@@ -19,5 +19,8 @@ class DatabaseSeeder extends Seeder
 
         $this->call(RentsTableSeeder::class);
         $this->command->info('Rental table seeded!');
+        
+        $this->call(ReviewsTableSeeder::class);
+        $this->command->info('Reviews table seeded!');
     }
 }

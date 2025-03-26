@@ -16,11 +16,9 @@ class PropertyTableSeeder extends Seeder
         $cities = ['Madrid', 'Barcelona', 'Valencia', 'Seville', 'Bilbao', 'Malaga'];
 
         for ($i = 1; $i <= 20; $i++) {
-            $ownerId = rand(2, 6); // Owner IDs (2-6)
-
             DB::table('properties')->insert([
-                'id' => $i,
-                'user_id' => $ownerId,
+                // Eliminar la inserción manual de 'id'
+                'user_id' => rand(1, 6), // Ajustar rango de IDs de usuario según tu base de datos
                 'title' => $types[array_rand($types)] . ' in ' . $cities[array_rand($cities)],
                 'description' => 'A cozy property with all necessary amenities.',
                 'address' => 'Example Street ' . $i . ', ' . $cities[array_rand($cities)],
