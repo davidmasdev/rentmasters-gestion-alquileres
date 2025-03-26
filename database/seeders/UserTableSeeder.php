@@ -13,9 +13,8 @@ class UserTableSeeder extends Seeder
         // Delete existing data from the table
         DB::table('users')->delete();
 
-        // Add an admin
+        // Add an admin with multiple roles
         DB::table('users')->insert([
-            'id' => 1,
             'email' => 'admin@company.com',
             'name' => 'Carlos Fernández',
             'NIF' => '12345678A',
@@ -23,7 +22,7 @@ class UserTableSeeder extends Seeder
             'address' => 'Calle Mayor, 10, Madrid',
             'country' => 'Spain',
             'password' => Hash::make('AdminSecure123!'),
-            'role_id' => 1, // Admin
+            'roles' => json_encode([1, 2]), // Admin and Owner roles
         ]);
 
         $owners = [
@@ -35,17 +34,16 @@ class UserTableSeeder extends Seeder
         ];
 
         // Insert owners
-        foreach ($owners as $index => $owner) {
+        foreach ($owners as $owner) {
             DB::table('users')->insert([
-                'id' => $index + 2,
                 'email' => $owner[1],
                 'name' => $owner[0],
                 'NIF' => $owner[2],
                 'phone' => $owner[3],
                 'address' => $owner[4],
                 'country' => 'Spain',
-                'password' => Hash::make('OwnerPass' . ($index + 2) . '!'),
-                'role_id' => 2, // Owner
+                'password' => Hash::make('OwnerPass!' . random_int(100, 999)),
+                'roles' => json_encode([2]), // Owner role
             ]);
         }
 
@@ -64,16 +62,20 @@ class UserTableSeeder extends Seeder
 
         // Insert clients
         foreach ($clients as $index => $client) {
+            // Some clients will have multiple roles for variety
+            $roles = $index % 3 == 0 
+                ? json_encode([3, 2]) // Client and Owner 
+                : json_encode([3]); // Just Client
+
             DB::table('users')->insert([
-                'id' => $index + 7,
                 'email' => $client[1],
                 'name' => $client[0],
                 'NIF' => $client[2],
                 'phone' => $client[3],
                 'address' => $client[4],
                 'country' => $client[5],
-                'password' => Hash::make('ClientPass' . ($index + 7) . '!'),
-                'role_id' => 3, // Client
+                'password' => Hash::make('ClientPass!' . random_int(100, 999)),
+                'roles' => $roles,
             ]);
         }
     }
