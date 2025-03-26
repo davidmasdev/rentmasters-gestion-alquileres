@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('phone')->nullable();
             $table->text('address')->nullable();
             $table->string('country')->nullable();
+            $table->json('roles')->nullable(); // Se almacena como un array JSON de IDs de roles
             $table->rememberToken();
             $table->timestamps();
         });
