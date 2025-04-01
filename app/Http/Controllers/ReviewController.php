@@ -44,7 +44,7 @@ class ReviewController extends Controller
         ]);
 
         Review::create([
-            'user_id' => Auth::id(),
+            'user_id' => 1,
             'property_id' => $request->property_id,
             'comment' => $request->comment,
             'rating' => $request->rating,

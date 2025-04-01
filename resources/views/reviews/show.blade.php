@@ -7,7 +7,7 @@
 
             <div class="mb-4">
                 <h3 class="text-lg font-semibold">Property:</h3>
-                <p class="text-gray-700">{{ $review->property->name ?? 'Unknown Property' }}</p>
+                <p class="text-gray-700">{{ $review->property->title ?? 'Unknown Property' }}</p>
             </div>
 
             <div class="mb-4">
@@ -28,21 +28,17 @@
 
             <div class="mb-4">
                 <h3 class="text-lg font-semibold">Review:</h3>
-                <p class="text-gray-700">{{ $review->review }}</p>
+                <p class="text-gray-700">{{ $review->comment }}</p>
             </div>
 
             <div class="flex justify-end gap-2">
                 <a href="{{ route('reviews.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">Back</a>
-                @can('update', $review)
-                    <a href="{{ route('reviews.edit', $review) }}" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Edit</a>
-                @endcan
-                @can('delete', $review)
+                <a href="{{ route('reviews.edit', $review) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Edit</a>
                     <form action="{{ route('reviews.destroy', $review) }}" method="POST" class="inline">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
                     </form>
-                @endcan
             </div>
         </div>
     </div>

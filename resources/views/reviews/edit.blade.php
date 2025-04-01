@@ -20,8 +20,14 @@
                 @method('PUT')
                 
                 <div class="mb-4">
-                    <label for="property" class="block text-gray-700 font-medium">Property</label>
-                    <input type="text" name="property" id="property" value="{{ $review->property->name ?? '' }}" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">
+                    <label for="property_id" class="block text-gray-700 font-medium">Property</label>
+                    <select name="property_id" id="property_id" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">
+                        @foreach($properties as $property)
+                            <option value="{{ $property->id }}" {{ $review->property_id == $property->id ? 'selected' : '' }}>
+                                {{ $property->title }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div class="mb-4">
@@ -34,12 +40,18 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="review" class="block text-gray-700 font-medium">Review</label>
-                    <textarea name="review" id="review" rows="4" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">{{ $review->review }}</textarea>
+                    <label for="comment" class="block text-gray-700 font-medium">Review</label>
+                    <textarea name="comment" id="comment" rows="4" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">{{ $review->comment }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label for="date" class="block text-gray-700 font-medium">Date</label>
+                    <input type="date" name="date" id="date" value="{{ $review->date }}" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">
                 </div>
 
                 <div class="flex justify-end">
                     <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Update</button>
+                    <a href="{{ route('reviews.index') }}" class="bg-gray-500 text-white px-4 py-2 ml-2 rounded-lg hover:bg-gray-600">Back</a>
                 </div>
             </form>
         </div>

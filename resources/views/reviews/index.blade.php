@@ -33,7 +33,7 @@
                                 <tbody>
                                     @foreach ($reviews as $review)
                                         <tr class="border border-gray-300">
-                                            <td class="border border-gray-300 px-4 py-2">{{ $review->property->name ?? 'Unknown Property' }}</td>
+                                            <td class="border border-gray-300 px-4 py-2">{{ $review->property->title ?? 'Unknown Property' }}</td>
                                             <td class="border border-gray-300 px-4 py-2">{{ $review->user->name }}</td>
                                             <td class="border border-gray-300 px-4 py-2">
                                                 <div class="flex">
@@ -48,18 +48,12 @@
                                             <td class="border border-gray-300 px-4 py-2">
                                                 <div class="flex space-x-2">
                                                     <a href="{{ route('reviews.show', $review) }}" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">View</a>
-                                                    
-                                                    @can('update', $review)
-                                                        <a href="{{ route('reviews.edit', $review) }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Edit</a>
-                                                    @endcan
-                                                    
-                                                    @can('delete', $review)
-                                                        <form action="{{ route('reviews.destroy', $review) }}" method="POST" class="inline">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
-                                                        </form>
-                                                    @endcan
+                                                    <a href="{{ route('reviews.edit', $review) }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Edit</a>
+                                                    <form action="{{ route('reviews.destroy', $review) }}" method="POST" class="inline">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
+                                                    </form>
                                                 </div>
                                             </td>
                                         </tr>
