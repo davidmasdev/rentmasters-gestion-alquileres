@@ -9,14 +9,28 @@ class PropertyController extends Controller
 {
     public function index(Request $request)
     {
-        $sortBy = $request->get('sortBy', 'price'); // Ordenar por precio por defecto
-        $direction = $request->get('direction', 'asc');
-
+        // Campo por defecto
+        $sortBy = $request->get('sortBy', 'address');
+        
+        // Si se ha cambiado el campo de ordenación y no se especificó dirección, usar 'asc' por defecto
+        if ($request->has('sortBy') && !$request->has('toggleDirection') && !$request->filled('direction')) {
+            $direction = 'asc';
+        } else {
+            // Obtener la dirección actual (por defecto 'asc')
+            $direction = $request->get('direction', 'asc');
+            
+            // Si se pulsó el botón de ordenación, alternar la dirección
+            if ($request->has('toggleDirection')) {
+                $direction = ($direction === 'asc') ? 'desc' : 'asc';
+            }
+        }
+        
+        // Obtener propiedades ordenadas
         $properties = Property::orderBy($sortBy, $direction)->paginate(10);
-
+        
         return view('properties.index', compact('properties', 'sortBy', 'direction'));
     }
-
+    
     public function create()
     {
         return view('properties.create');
