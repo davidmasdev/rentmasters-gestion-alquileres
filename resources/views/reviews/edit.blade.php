@@ -1,0 +1,47 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="container mx-auto p-6">
+        <div class="max-w-2xl mx-auto bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Edit Review</h2>
+
+            @if ($errors->any())
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('reviews.update', $review) }}" method="POST">
+                @csrf
+                @method('PUT')
+                
+                <div class="mb-4">
+                    <label for="property" class="block text-gray-700 font-medium">Property</label>
+                    <input type="text" name="property" id="property" value="{{ $review->property->name ?? '' }}" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">
+                </div>
+
+                <div class="mb-4">
+                    <label for="rating" class="block text-gray-700 font-medium">Rating</label>
+                    <select name="rating" id="rating" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <option value="{{ $i }}" {{ $review->rating == $i ? 'selected' : '' }}>{{ $i }} Stars</option>
+                        @endfor
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label for="review" class="block text-gray-700 font-medium">Review</label>
+                    <textarea name="review" id="review" rows="4" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">{{ $review->review }}</textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+@endsection
