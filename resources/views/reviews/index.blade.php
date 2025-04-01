@@ -61,8 +61,53 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="mt-4">
-                            {{ $reviews->links() }}
+                        <div class="mt-6">
+                            @if ($reviews->hasPages())
+                                <nav role="navigation" aria-label="Pagination Navigation" class="flex justify-between">
+                                    <div>
+                                        @if ($reviews->onFirstPage())
+                                            <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default rounded-md">
+                                                {!! __('pagination.previous') !!}
+                                            </span>
+                                        @else
+                                            <a href="{{ $reviews->previousPageUrl() }}" rel="prev" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
+                                                {!! __('pagination.previous') !!}
+                                            </a>
+                                        @endif
+                                    </div>
+
+                                    <div class="hidden md:flex sm:flex-1 sm:items-center sm:justify-center">
+                                        <div>
+                                            <span class="relative z-0 inline-flex shadow-sm rounded-md">
+                                                {{-- Pagination Elements --}}
+                                                @for ($i = 1; $i <= $reviews->lastPage(); $i++)
+                                                    @if ($i == $reviews->currentPage())
+                                                        <span aria-current="page">
+                                                            <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-500 border border-gray-300 cursor-default">{{ $i }}</span>
+                                                        </span>
+                                                    @else
+                                                        <a href="{{ $reviews->url($i) }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50">
+                                                            {{ $i }}
+                                                        </a>
+                                                    @endif
+                                                @endfor
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        @if ($reviews->hasMorePages())
+                                            <a href="{{ $reviews->nextPageUrl() }}" rel="next" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
+                                                {!! __('pagination.next') !!}
+                                            </a>
+                                        @else
+                                            <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default rounded-md">
+                                                {!! __('pagination.next') !!}
+                                            </span>
+                                        @endif
+                                    </div>
+                                </nav>
+                            @endif
                         </div>
                     @else
                         <p class="text-center py-4 text-gray-600">No reviews found.</p>
