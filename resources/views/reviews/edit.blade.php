@@ -46,7 +46,7 @@
 
                 <div class="mb-4">
                     <label for="date" class="block text-gray-700 font-medium">Date</label>
-                    <input type="date" name="date" id="date" value="{{ $review->date }}" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">
+                    <input type="date" name="date" id="date" value="{{ $review->date->format('Y-m-d') }}" class="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-200">
                 </div>
 
                 <div class="flex justify-end">
