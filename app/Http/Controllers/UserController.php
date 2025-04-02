@@ -10,13 +10,26 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
 {
-    $sortBy = request('sortBy', 'name');
-    $direction = request('direction', 'asc');
-
-    $users = User::orderBy($sortBy, $direction)->paginate(10);
-
+    $query = User::query();
+    
+    // Handle search
+    if ($request->has('search_field') && $request->has('search_term') && !empty($request->search_term)) {
+        $searchField = $request->search_field;
+        $searchTerm = $request->search_term;
+        
+        if (in_array($searchField, ['name', 'email'])) {
+            $query->where($searchField, 'like', "%{$searchTerm}%");
+        }
+    }
+    
+    // Handle sorting
+    $sortBy = $request->sortBy ?? 'name';
+    $direction = $request->direction ?? 'asc';
+    
+    $users = $query->orderBy($sortBy, $direction)->paginate(10);
+    
     return view('users.index', compact('users'));
 }
 
