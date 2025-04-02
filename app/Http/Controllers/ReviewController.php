@@ -16,7 +16,7 @@ class ReviewController extends Controller
      */
     public function index(): View
     {
-        $reviews = Review::with(['user', 'property'])->latest()->paginate(5);
+        $reviews = Review::with(['user', 'property'])->latest()->paginate(3);
         
         return view('reviews.index', compact('reviews'));
     }

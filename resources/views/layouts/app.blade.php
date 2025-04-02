@@ -10,7 +10,12 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
-            <a class="navbar-brand" href="#">RentMasters</a>
+            <a class="navbar-brand" href="/">RentMasters</a>
+            <a class="navbar-brand" href="/users">Users</a>
+            <a class="navbar-brand" href="/properties">Properties</a>
+            <a class="navbar-brand text-gray-400 cursor-not-allowed no-underline" href="#">Rents</a>
+            <a class="navbar-brand" href="/roles">Roles</a>
+            <a class="navbar-brand" href="/reviews">Reviews</a>
         </div>
     </nav>
 
