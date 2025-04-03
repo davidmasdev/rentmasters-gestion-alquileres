@@ -5,41 +5,58 @@
     <h1>Add New Property</h1>
     <form action="{{ route('properties.store') }}" method="POST">
         @csrf
+        
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
-            <input type="text" class="form-control" name="title" required>
+            <input value="{{ $errors->has('title') ? '' : old('title', $property->title ?? '') }}" type="text" class="form-control @error('title') is-invalid @enderror" name="title" required>
+            @error('title') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <div class="mb-3">
             <label for="description" class="form-label">Description</label>
-            <textarea class="form-control" name="description" required></textarea>
+            <textarea class="form-control @error('description') is-invalid @enderror" name="description" required>{{ old('description') }}</textarea>
+            @error('description') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <div class="mb-3">
             <label for="address" class="form-label">Address</label>
-            <input type="text" class="form-control" name="address" required>
+            <input value="{{ $errors->has('address') ? '' : old('address', $property->address ?? '') }}" type="text" class="form-control @error('address') is-invalid @enderror" name="address" required>
+            @error('address') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <div class="mb-3">
             <label for="price" class="form-label">Price</label>
-            <input type="number" class="form-control" name="price" required>
+            <input value="{{ $errors->has('price') ? '' : old('price', $property->price ?? '') }}" type="number" step="any" class="form-control @error('price') is-invalid @enderror" name="price" required>
+            @error('price') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <div class="mb-3">
             <label for="meters" class="form-label">Meters</label>
-            <input type="number" class="form-control" name="meters" required>
+            <input value="{{ $errors->has('meters') ? '' : old('meters', $property->meters ?? '') }}" type="number" step="any" class="form-control @error('meters') is-invalid @enderror" name="meters" required>
+            @error('meters') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <div class="mb-3">
             <label for="rooms" class="form-label">Rooms</label>
-            <input type="number" class="form-control" name="rooms" required>
+            <input value="{{ $errors->has('rooms') ? '' : old('rooms', $property->rooms ?? '') }}" type="number" class="form-control @error('rooms') is-invalid @enderror" name="rooms" required>
+            @error('rooms') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <div class="mb-3">
             <label for="bathrooms" class="form-label">Bathrooms</label>
-            <input type="number" class="form-control" name="bathrooms" required>
+            <input value="{{ $errors->has('bathrooms') ? '' : old('bathrooms', $property->bathrooms ?? '') }}" type="number" class="form-control @error('bathrooms') is-invalid @enderror" name="bathrooms" required>
+            @error('bathrooms') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <div class="mb-3">
             <label for="available" class="form-label">Available</label>
-            <select class="form-control" name="available">
-                <option value="1">Yes</option>
-                <option value="0">No</option>
+            <select class="form-control @error('available') is-invalid @enderror" name="available">
+                <option value="1" {{ old('available') == '1' ? 'selected' : '' }}>Yes</option>
+                <option value="0" {{ old('available') == '0' ? 'selected' : '' }}>No</option>
             </select>
+            @error('available') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+        
         <button type="submit" class="btn btn-success">Save</button>
     </form>
 </div>

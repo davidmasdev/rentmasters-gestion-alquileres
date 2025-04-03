@@ -38,7 +38,7 @@ class PropertyController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'address' => 'required|string|max:255',
@@ -49,7 +49,9 @@ class PropertyController extends Controller
             'available' => 'boolean',
         ]);
 
-        Property::create($validated);
+        $request->merge(['user_id' => rand(1, 6)]);
+        
+        Property::create($request->all());
 
         return redirect()->route('properties.index')->with('success', 'Property created successfully!');
     }
