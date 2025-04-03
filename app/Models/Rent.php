@@ -9,22 +9,33 @@ class Rent extends Model
 {
     use HasFactory;
 
+    protected $table = 'alquileres';
+    
     protected $fillable = [
-        'user_id',
-        'property_id',
-        'entryDate',
-        'exitDate',
-        'days',
-        'total_price',
+        'fechaEntrada',
+        'fechaSalida',
+        'numDias',
+        'numPersonas',
+        'precioTotal',
         'status',
+        'usuario_id',
+        'propiedad_id',
     ];
 
-    public function users()
+    protected $dates = ['fechaEntrada', 'fechaSalida'];
+
+    /**
+     * Relación con Usuario
+     */
+    public function usuario()
     {
         return $this->belongsTo(User::class);
     }
 
-    public function properties()
+    /**
+     * Relación con Propiedad
+     */
+    public function propiedad()
     {
         return $this->belongsTo(Property::class);
     }
