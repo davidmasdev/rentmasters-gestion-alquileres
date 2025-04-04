@@ -12,11 +12,11 @@ class RentController extends Controller
      */
     public function index(Request $request)
     {
-        $orden = $request->query('orden', 'fecha_inicio');
+        $orden = $request->query('orden', 'entryDate');
         $direccion = $request->query('direccion', 'asc');
         
         $rents = Rent::orderBy($orden, $direccion)->paginate(10);
-        return response()->json($rents);
+        return view('rents.index', compact('rents', 'orden', 'direccion'));
     }
 
     /**
