@@ -15,8 +15,8 @@ class RentController extends Controller
         $orden = $request->query('orden', 'fecha_inicio');
         $direccion = $request->query('direccion', 'asc');
         
-        $alquileres = Rent::orderBy($orden, $direccion)->paginate(10);
-        return response()->json($alquileres);
+        $rents = Rent::orderBy($orden, $direccion)->paginate(10);
+        return response()->json($rents);
     }
 
     /**
@@ -24,7 +24,7 @@ class RentController extends Controller
      */
     public function create()
     {
-        return view('alquileres.create');
+        return view('rents.create');
     }
 
     /**
@@ -40,8 +40,8 @@ class RentController extends Controller
             'precio_total' => 'required|numeric|min:0',
         ]);
 
-        $alquiler = Rent::create($request->all());
-        return redirect()->route('alquileres.index');
+        $rent = Rent::create($request->all());
+        return redirect()->route('rents.index');
     }
 
     /**
@@ -49,8 +49,8 @@ class RentController extends Controller
      */
     public function show($id)
     {
-        $alquiler = Rent::findOrFail($id);
-        return view('alquileres.show', compact('alquiler'));
+        $rent = Rent::findOrFail($id);
+        return view('rents.show', compact('rent'));
     }
 
     /**
@@ -58,8 +58,8 @@ class RentController extends Controller
      */
     public function edit($id)
     {
-        $alquiler = Rent::findOrFail($id);
-        return view('alquileres.edit', compact('alquiler'));
+        $rent = Rent::findOrFail($id);
+        return view('rents.edit', compact('rent'));
     }
 
     /**
@@ -67,15 +67,15 @@ class RentController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $alquiler = Rent::findOrFail($id);
+        $rent = Rent::findOrFail($id);
         
         $request->validate([
             'fecha_fin' => 'date|after:fecha_inicio',
             'precio_total' => 'numeric|min:0',
         ]);
         
-        $alquiler->update($request->all());
-        return redirect()->route('alquileres.index');
+        $rent->update($request->all());
+        return redirect()->route('rents.index');
     }
 
     /**
@@ -83,8 +83,8 @@ class RentController extends Controller
      */
     public function destroy($id)
     {
-        $alquiler = Rent::findOrFail($id);
-        $alquiler->delete();
-        return redirect()->route('alquileres.index');
+        $rent = Rent::findOrFail($id);
+        $rent->delete();
+        return redirect()->route('rents.index');
     }
 }

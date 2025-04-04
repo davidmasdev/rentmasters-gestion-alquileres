@@ -6,5 +6,5 @@
     <p>Fecha Entrada: {{ $rent->fechaEntrada }}</p>
     <p>Fecha Salida: {{ $rent->fechaSalida }}</p>
     <p>Número de Días: {{ $rent->numDias }}</p>
-    <a href="{{ route('alquileres.index') }}">Volver</a>
+    <a href="{{ route('rents.index') }}">Volver</a>
 @endsection

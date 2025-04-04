@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Rent extends Model
 {
     use HasFactory;
-
-    protected $table = 'alquileres';
     
     protected $fillable = [
         'fechaEntrada',

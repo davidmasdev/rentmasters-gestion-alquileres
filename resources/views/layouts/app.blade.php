@@ -13,7 +13,7 @@
             <a class="navbar-brand" href="/">RentMasters</a>
             <a class="navbar-brand" href="/users">Users</a>
             <a class="navbar-brand" href="/properties">Properties</a>
-            <a class="navbar-brand"  href="/rents">Rent</a>
+            <a class="navbar-brand" href="/rents">Rent</a>
             <a class="navbar-brand" href="/roles">Roles</a>
             <a class="navbar-brand" href="/reviews">Reviews</a>
         </div>
