@@ -6,7 +6,7 @@
     
     <div>
         <label for="user_id">Usuario:</label>
-        <select name="usuer_id" id="user_id" required>
+        <select name="user_id" id="user_id" required>
             @foreach($usuarios as $usuario)
                 <option value="{{ $user->id }}" {{ isset($rent) && $rent->usuario_id == $usuario->id ? 'selected' : '' }}>
                     {{ $user->nombre }}
@@ -27,28 +27,28 @@
     </div>
     
     <div>
-        <label for="fechaEntrada">Fecha de Entrada:</label>
-        <input type="date" name="fechaEntrada" id="fechaEntrada" value="{{ isset($rent) ? $rent->fechaEntrada : old('fechaEntrada') }}" required>
+        <label for="entryDate">Fecha de Entrada:</label>
+        <input type="date" name="entryDate" id="entryDate" value="{{ isset($rent) ? $rent->entryDate : old('entryDate') }}" required>
     </div>
     
     <div>
-        <label for="fechaSalida">Fecha de Salida:</label>
-        <input type="date" name="fechaSalida" id="fechaSalida" value="{{ isset($rent) ? $rent->fechaSalida : old('fechaSalida') }}" required>
+        <label for="exitDate">Fecha de Salida:</label>
+        <input type="date" name="exitDate" id="exitDate" value="{{ isset($rent) ? $rent->exitDate : old('exitDate') }}" required>
     </div>
     
     <div>
-        <label for="numDias">Número de Días:</label>
-        <input type="number" name="numDias" id="numDias" value="{{ isset($rent) ? $rent->numDias : old('numDias') }}" required>
+        <label for="days">Número de Días:</label>
+        <input type="number" name="days" id="days" value="{{ isset($rent) ? $rent->days : old('days') }}" required>
     </div>
     
     <div>
-        <label for="numPersonas">Número de Personas:</label>
-        <input type="number" name="numPersonas" id="numPersonas" value="{{ isset($rent) ? $rent->numPersonas : old('numPersonas') }}" required>
+        <label for="numPeople">Número de Personas:</label>
+        <input type="number" name="numPeople" id="numPeople" value="{{ isset($rent) ? $rent->numPeople : old('numPeople') }}" required>
     </div>
     
     <div>
-        <label for="precioTotal">Precio Total:</label>
-        <input type="number" step="0.01" name="precioTotal" id="precioTotal" value="{{ isset($rent) ? $rent->precioTotal : old('precioTotal') }}" required>
+        <label for="total_price">Precio Total:</label>
+        <input type="number" step="0.01" name="total_price" id="total_price" value="{{ isset($rent) ? $rent->total_price : old('total_price') }}" required>
     </div>
     
     <div>

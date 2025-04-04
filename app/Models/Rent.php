@@ -10,17 +10,16 @@ class Rent extends Model
     use HasFactory;
     
     protected $fillable = [
-        'fechaEntrada',
-        'fechaSalida',
-        'numDias',
-        'numPersonas',
-        'precioTotal',
+        'entryDate',
+        'exitDate',
+        'days',
+        'total_price',
         'status',
-        'usuario_id',
-        'propiedad_id',
+        'user_id',
+        'property_id',
     ];
 
-    protected $date = ['fechaEntrada', 'fechaSalida'];
+    protected $date = ['entryDate', 'exitDate'];
 
     /**
      * Relación con Usuario

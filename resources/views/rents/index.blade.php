@@ -13,10 +13,10 @@
         </tr>
         @foreach($rents as $rent)
             <tr>
-                <td>{{ $rent->id }}</td>
-                <td>{{ $rent->fechaEntrada }}</td>
-                <td>{{ $rent->fechaSalida }}</td>
-                <td>{{ $rent->numDias }}</td>
+                <td>{{ $rent->property_id }}</td>
+                <td>{{ $rent->entryDate }}</td>
+                <td>{{ $rent->exitDate }}</td>
+                <td>{{ $rent->days }}</td>
                 <td>
                     <a href="{{ route('rents.show', $rent) }}">Ver</a>
                     <a href="{{ route('rents.edit', $rent) }}">Editar</a>
