@@ -7,26 +7,6 @@ use App\Models\Property;
 
 class PropertyController extends Controller
 {
-    // public function index(Request $request)
-    // {
-    //     // Campo por defecto
-    //     //$sortBy = $request->get('sortBy', 'address');
-    //     $sortBy = $request->query('order', 'desc'); 
-        
-    //     // Obtener la dirección actual (por defecto 'desc')
-    //     // $direction = $request->get('direction', 'desc');
-        
-    //     // // // Si se pulsó el botón de ordenación, alternar la dirección
-    //     // if ($request->has('toggleDirection')) {
-    //     //     $direction = ($direction === 'asc') ? 'desc' : 'asc';
-    //     // }
-        
-    //     // Obtener propiedades ordenadas
-    //     $properties = Property::orderBy('address', $sortBy)->paginate(10);
-
-    //     return view('properties.index', compact('properties', 'sortBy'));    
-    // }
-    
     public function index(Request $request)
     {
         // Campo por el que ordenar (por defecto, 'address')
