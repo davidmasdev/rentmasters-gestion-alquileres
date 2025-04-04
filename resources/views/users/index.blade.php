@@ -3,12 +3,30 @@
 @section('content')
 <div class="container">
     <h1>Users</h1>
-    <a href="{{ route('users.create') }}" class="btn btn-primary mb-3">Add New User</a>
+    
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <a href="{{ route('users.create') }}" class="btn btn-primary mb-3">Add New User</a>
+        </div>
+        <div class="col-md-6">
+            <form action="{{ route('users.index') }}" method="GET" class="d-flex">
+                <select name="search_field" class="form-select me-2" style="width: auto;">
+                    <option value="name" {{ request('search_field') == 'name' || !request('search_field') ? 'selected' : '' }}>Name</option>
+                    <option value="email" {{ request('search_field') == 'email' ? 'selected' : '' }}>Email</option>
+                </select>
+                <input type="text" name="search_term" class="form-control me-2" placeholder="Search term" value="{{ request('search_term') }}">
+                <button type="submit" class="btn btn-outline-primary">Search</button>
+                @if(request('search_term'))
+                    <a href="{{ route('users.index') }}" class="btn btn-outline-secondary ms-2">Clear</a>
+                @endif
+            </form>
+        </div>
+    </div>
 
     <table class="table table-striped">
         <thead>
             <tr>
-                <th><a href="{{ route('users.index', ['sortBy' => 'name', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}">Name</a></th>
+                <th><a href="{{ route('users.index', ['sortBy' => 'name', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc', 'search_field' => request('search_field'), 'search_term' => request('search_term')]) }}">Name</a></th>
                 <th>Email</th>
                 <th>NIF</th>
                 <th>Phone</th>
@@ -47,6 +65,6 @@
         </tbody>
     </table>
 
-    {{ $users->links() }}
+    {{ $users->appends(['search_field' => request('search_field'), 'search_term' => request('search_term'), 'sortBy' => request('sortBy'), 'direction' => request('direction')])->links() }}
 </div>
 @endsection

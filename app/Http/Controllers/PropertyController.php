@@ -7,14 +7,44 @@ use App\Models\Property;
 
 class PropertyController extends Controller
 {
+    // public function index(Request $request)
+    // {
+    //     // Campo por defecto
+    //     //$sortBy = $request->get('sortBy', 'address');
+    //     $sortBy = $request->query('order', 'desc'); 
+        
+    //     // Obtener la dirección actual (por defecto 'desc')
+    //     // $direction = $request->get('direction', 'desc');
+        
+    //     // // // Si se pulsó el botón de ordenación, alternar la dirección
+    //     // if ($request->has('toggleDirection')) {
+    //     //     $direction = ($direction === 'asc') ? 'desc' : 'asc';
+    //     // }
+        
+    //     // Obtener propiedades ordenadas
+    //     $properties = Property::orderBy('address', $sortBy)->paginate(10);
+
+    //     return view('properties.index', compact('properties', 'sortBy'));    
+    // }
+    
     public function index(Request $request)
     {
-        $sortBy = $request->get('sortBy', 'price'); // Ordenar por precio por defecto
-        $direction = $request->get('direction', 'asc');
+        // Campo por el que ordenar (por defecto, 'address')
+        $sortField = $request->query('sortBy', 'address');
 
-        $properties = Property::orderBy($sortBy, $direction)->paginate(10);
+        // Dirección de orden (por defecto, 'asc')
+        $sortDirection = $request->query('direction', 'asc');
 
-        return view('properties.index', compact('properties', 'sortBy', 'direction'));
+        // Validar que solo se pueda ordenar por ciertos campos permitidos
+        $allowedFields = ['address', 'price', 'rooms', 'available'];
+        if (!in_array($sortField, $allowedFields)) {
+            $sortField = 'address';
+        }
+
+        // Obtener propiedades ordenadas dinámicamente
+        $properties = Property::orderBy($sortField, $sortDirection)->paginate(10);
+
+        return view('properties.index', compact('properties', 'sortField', 'sortDirection'));
     }
 
     public function create()
@@ -24,7 +54,7 @@ class PropertyController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'address' => 'required|string|max:255',
@@ -35,7 +65,9 @@ class PropertyController extends Controller
             'available' => 'boolean',
         ]);
 
-        Property::create($validated);
+        $request->merge(['user_id' => rand(1, 6)]);
+        
+        Property::create($request->all());
 
         return redirect()->route('properties.index')->with('success', 'Property created successfully!');
     }

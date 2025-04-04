@@ -14,9 +14,38 @@ class ReviewController extends Controller
     /**
      * Display a listing of the reviews.
      */
-    public function index(): View
+    public function index(Request $request): View
     {
-        $reviews = Review::with(['user', 'property'])->latest()->paginate(5);
+        $query = Review::query();
+    
+        // Handle sorting
+        $sort = $request->input('sort', 'date'); // Default sort by date
+        $direction = $request->input('direction', 'desc'); // Default direction is descending
+        
+        switch ($sort) {
+            case 'property_title':
+                $query->join('properties', 'reviews.property_id', '=', 'properties.id')
+                    ->select('reviews.*')
+                    ->orderBy('properties.title', $direction);
+                break;
+            case 'user_name':
+                $query->join('users', 'reviews.user_id', '=', 'users.id')
+                    ->select('reviews.*')
+                    ->orderBy('users.name', $direction);
+                break;
+            case 'rating':
+                $query->orderBy('rating', $direction);
+                break;
+            case 'comment':
+                $query->orderBy('comment', $direction);
+                break;
+            case 'date':
+            default:
+                $query->orderBy('date', $direction);
+                break;
+        }
+        
+        $reviews = $query->paginate(3);
         
         return view('reviews.index', compact('reviews'));
     }

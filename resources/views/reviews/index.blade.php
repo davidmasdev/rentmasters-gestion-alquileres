@@ -23,10 +23,56 @@
                             <table class="w-full border-collapse border border-gray-300">
                                 <thead>
                                     <tr class="bg-gray-100">
-                                        <th class="border border-gray-300 px-4 py-2">Property</th>
-                                        <th class="border border-gray-300 px-4 py-2">User</th>
-                                        <th class="border border-gray-300 px-4 py-2">Rating</th>
-                                        <th class="border border-gray-300 px-4 py-2">Date</th>
+                                        <th class="border border-gray-300 px-4 py-2">
+                                            <div class="flex items-center">
+                                                Property
+                                                <a href="{{ route('reviews.index', ['sort' => 'property_title', 'direction' => request('sort') == 'property_title' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'property_title' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </th>
+                                        <th class="border border-gray-300 px-4 py-2">
+                                            <div class="flex items-center">
+                                                User
+                                                <a href="{{ route('reviews.index', ['sort' => 'user_name', 'direction' => request('sort') == 'user_name' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'user_name' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </th>
+                                        <th class="border border-gray-300 px-4 py-2">
+                                            <div class="flex items-center">
+                                                Rating
+                                                <a href="{{ route('reviews.index', ['sort' => 'rating', 'direction' => request('sort') == 'rating' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'rating' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </th>
+                                        <th class="border border-gray-300 px-4 py-2">
+                                            <div class="flex items-center">
+                                                Comment
+                                                <a href="{{ route('reviews.index', ['sort' => 'comment', 'direction' => request('sort') == 'comment' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'comment' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </th>
+                                        <th class="border border-gray-300 px-4 py-2">
+                                            <div class="flex items-center">
+                                                Date
+                                                <a href="{{ route('reviews.index', ['sort' => 'date', 'direction' => request('sort') == 'date' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'date' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </th>
                                         <th class="border border-gray-300 px-4 py-2">Actions</th>
                                     </tr>
                                 </thead>
@@ -44,6 +90,7 @@
                                                     @endfor
                                                 </div>
                                             </td>
+                                            <td class="border border-gray-300 px-4 py-2">{{ $review->comment }}</td>
                                             <td class="border border-gray-300 px-4 py-2">{{ $review->date->format('M d, Y') }}</td>
                                             <td class="border border-gray-300 px-4 py-2">
                                                 <div class="flex space-x-2">
@@ -70,7 +117,7 @@
                                                 {!! __('pagination.previous') !!}
                                             </span>
                                         @else
-                                            <a href="{{ $reviews->previousPageUrl() }}" rel="prev" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
+                                            <a href="{{ $reviews->appends(request()->except('page'))->previousPageUrl() }}" rel="prev" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
                                                 {!! __('pagination.previous') !!}
                                             </a>
                                         @endif
@@ -86,7 +133,7 @@
                                                             <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-500 border border-gray-300 cursor-default">{{ $i }}</span>
                                                         </span>
                                                     @else
-                                                        <a href="{{ $reviews->url($i) }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50">
+                                                        <a href="{{ $reviews->appends(request()->except('page'))->url($i) }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50">
                                                             {{ $i }}
                                                         </a>
                                                     @endif
@@ -97,7 +144,7 @@
 
                                     <div>
                                         @if ($reviews->hasMorePages())
-                                            <a href="{{ $reviews->nextPageUrl() }}" rel="next" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
+                                            <a href="{{ $reviews->appends(request()->except('page'))->nextPageUrl() }}" rel="next" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
                                                 {!! __('pagination.next') !!}
                                             </a>
                                         @else

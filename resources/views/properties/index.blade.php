@@ -1,15 +1,44 @@
 @extends('layouts.app')
 
+@if(session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+
 @section('content')
 <div class="container">
     <h1>Properties</h1>
-    <a href="{{ route('properties.create') }}" class="btn btn-primary">Add New Property</a>
+    <a href="{{ route('properties.create') }}" class="btn btn-primary mb-3">Add new property</a>
 
-    <table class="table">
+    {{-- Selector de ordenación --}}
+    <form method="GET" action="{{ route('properties.index') }}" class="mb-3 d-flex align-items-center">
+        <label for="sortBy" class="me-2">Order by:</label>
+        <select name="sortBy" id="sortBy" class="form-select me-2" onchange="this.form.submit()">
+            <option value="address" {{ request('sortBy', 'address') == 'address' ? 'selected' : '' }}>Address</option>
+            <option value="price" {{ request('sortBy') == 'price' ? 'selected' : '' }}>Price</option>
+            <option value="rooms" {{ request('sortBy') == 'rooms' ? 'selected' : '' }}>Rooms</option>
+            <option value="available" {{ request('sortBy') == 'available' ? 'selected' : '' }}>Available</option>
+        </select>
+        
+        {{-- Alternar dirección --}}
+        <input type="hidden" name="direction" value="{{ $sortDirection === 'asc' ? 'desc' : 'asc' }}">
+            <button type="submit" class="btn btn-primary">
+                Change order ({{ $sortDirection === 'asc' ? 'Ascending' : 'Descending' }})
+            </button>
+        </form>
+
+    <table class="table table-striped">
         <thead>
             <tr>
-                <th><a href="{{ route('properties.index', ['sortBy' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}">Title</a></th>
-                <th><a href="{{ route('properties.index', ['sortBy' => 'price', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}">Price</a></th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Address</th>
+                <th>Price (€)</th>
+                <th>Meters</th>
+                <th>Rooms</th>
+                <th>Bathrooms</th>
+                <th>Available</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -17,13 +46,19 @@
             @foreach($properties as $property)
             <tr>
                 <td>{{ $property->title }}</td>
-                <td>${{ number_format($property->price, 2) }}</td>
+                <td>{{ $property->description }}</td>
+                <td>{{ $property->address }}</td>
+                <td>€{{ number_format($property->price, 2) }}</td>
+                <td>{{ number_format($property->meters, 1) }}</td>
+                <td>{{ $property->rooms }}</td>
+                <td>{{ $property->bathrooms }}</td>
+                <td>{{ $property->available ? 'Yes' : 'No' }}</td>
                 <td>
-                    <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning">Edit</a>
+                    <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">Edit</a>
                     <form action="{{ route('properties.destroy', $property) }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
                     </form>
                 </td>
             </tr>
@@ -31,6 +66,53 @@
         </tbody>
     </table>
 
-    {{ $properties->links() }}
+    <div class="mt-6">
+        @if ($properties->hasPages())
+            <nav role="navigation" aria-label="Pagination Navigation" class="flex justify-between">
+                <div>
+                    @if ($properties->onFirstPage())
+                        <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default rounded-md">
+                            {!! __('pagination.previous') !!}
+                        </span>
+                    @else
+                        <a href="{{ $properties->appends(request()->except('page'))->previousPageUrl() }}" rel="prev" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
+                            {!! __('pagination.previous') !!}
+                        </a>
+                    @endif
+                </div>
+
+                <div class="hidden md:flex sm:flex-1 sm:items-center sm:justify-center">
+                    <div>
+                        <span class="relative z-0 inline-flex shadow-sm rounded-md">
+                            {{-- Pagination Elements --}}
+                            @for ($i = 1; $i <= $properties->lastPage(); $i++)
+                                @if ($i == $properties->currentPage())
+                                    <span aria-current="page">
+                                        <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-500 border border-gray-300 cursor-default">{{ $i }}</span>
+                                    </span>
+                                @else
+                                    <a href="{{ $properties->appends(request()->except('page'))->url($i) }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50">
+                                        {{ $i }}
+                                    </a>
+                                @endif
+                            @endfor
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    @if ($properties->hasMorePages())
+                        <a href="{{ $properties->appends(request()->except('page'))->nextPageUrl() }}" rel="next" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:text-gray-500 hover:bg-gray-50">
+                            {!! __('pagination.next') !!}
+                        </a>
+                    @else
+                        <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default rounded-md">
+                            {!! __('pagination.next') !!}
+                        </span>
+                    @endif
+                </div>
+            </nav>
+        @endif
+    </div>
 </div>
 @endsection
