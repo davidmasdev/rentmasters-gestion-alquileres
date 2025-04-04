@@ -16,11 +16,7 @@ class RentController extends Controller
         $direccion = $request->query('direccion', 'asc');
         
         $rents = Rent::orderBy($orden, $direccion)->paginate(10);
-<<<<<<< HEAD
-        
-=======
         return view('rents.index', compact('rents', 'orden', 'direccion'));
->>>>>>> 32ed0b0bc972c143425dfb572d835b9d962fecd4
     }
 
     /**
@@ -37,13 +33,13 @@ class RentController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'property_id' => 'required|exists:propierties,id',
             'entryDate' => 'required|date',
             'exitDate' => 'required|date|after:entryDate',
             'total_price' => 'required|numeric|min:0',
         ]);
-        
-        $request->merge(['user_id' => rand(1, 6)]);
-        $request->merge(['property_id' => rand(1, 6)]);
+
         $rent = Rent::create($request->all());
         return redirect()->route('rents.index');
     }
@@ -74,7 +70,7 @@ class RentController extends Controller
         $rent = Rent::findOrFail($id);
         
         $request->validate([
-            'exitDate' => 'date|after:entryDate',
+            'fecha_fin' => 'date|after:fecha_inicio',
             'precio_total' => 'numeric|min:0',
         ]);
         

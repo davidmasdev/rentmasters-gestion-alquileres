@@ -24,17 +24,10 @@
         <tbody>
             @foreach($rents as $rent)
             <tr>
-<<<<<<< HEAD
-                <td>{{ $rent->property_id }}</td>
-                <td>{{ $rent->entryDate }}</td>
-                <td>{{ $rent->exitDate }}</td>
-                <td>{{ $rent->days }}</td>
-=======
                 <td>{{ $rent->id }}</td>
                 <td>{{ $rent->entryDate }}</td>
                 <td>{{ $rent->exitDate }}</td>
                 <td>{{ number_format($rent->days) }}</td>
->>>>>>> 32ed0b0bc972c143425dfb572d835b9d962fecd4
                 <td>
                     <a href="{{ route('rents.show', $rent) }}" class="btn btn-warning btn-sm">Show</a>
                     <a href="{{ route('rents.edit', $rent) }}" class="btn btn-warning btn-sm">Edit</a>

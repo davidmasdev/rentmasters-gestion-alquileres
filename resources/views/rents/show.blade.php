@@ -1,14 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-<<<<<<< HEAD
-    <h1>Detalles del Alquiler</h1>
-    <p>ID: {{ $rent->property_id }}</p>
-    <p>Fecha Entrada: {{ $rent->entryDate }}</p>
-    <p>Fecha Salida: {{ $rent->exitDate }}</p>
-    <p>Número de Días: {{ $rent->days }}</p>
-    <a href="{{ route('rents.index') }}">Volver</a>
-=======
 <div class="container">
     <h1>Rent details</h1>
 
@@ -39,5 +31,4 @@
         </tbody>
     </table>
 </div>
->>>>>>> 32ed0b0bc972c143425dfb572d835b9d962fecd4
 @endsection
