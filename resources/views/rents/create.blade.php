@@ -2,7 +2,7 @@
 
 @section('content')
     <h1>Nuevo Alquiler</h1>
-    <form action="{{ route('alquileres.store') }}" method="POST">
+    <form action="{{ route('rents.store') }}" method="POST">
         @csrf
         <label>Fecha Entrada:</label>
         <input type="date" name="fechaEntrada" required>
