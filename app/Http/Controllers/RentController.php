@@ -16,7 +16,11 @@ class RentController extends Controller
         $direccion = $request->query('direccion', 'asc');
         
         $rents = Rent::orderBy($orden, $direccion)->paginate(10);
+<<<<<<< HEAD
         
+=======
+        return view('rents.index', compact('rents', 'orden', 'direccion'));
+>>>>>>> 32ed0b0bc972c143425dfb572d835b9d962fecd4
     }
 
     /**
