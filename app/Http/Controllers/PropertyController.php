@@ -7,30 +7,46 @@ use App\Models\Property;
 
 class PropertyController extends Controller
 {
+    // public function index(Request $request)
+    // {
+    //     // Campo por defecto
+    //     //$sortBy = $request->get('sortBy', 'address');
+    //     $sortBy = $request->query('order', 'desc'); 
+        
+    //     // Obtener la dirección actual (por defecto 'desc')
+    //     // $direction = $request->get('direction', 'desc');
+        
+    //     // // // Si se pulsó el botón de ordenación, alternar la dirección
+    //     // if ($request->has('toggleDirection')) {
+    //     //     $direction = ($direction === 'asc') ? 'desc' : 'asc';
+    //     // }
+        
+    //     // Obtener propiedades ordenadas
+    //     $properties = Property::orderBy('address', $sortBy)->paginate(10);
+
+    //     return view('properties.index', compact('properties', 'sortBy'));    
+    // }
+    
     public function index(Request $request)
     {
-        // Campo por defecto
-        $sortBy = $request->get('sortBy', 'address');
-        
-        // Si se ha cambiado el campo de ordenación y no se especificó dirección, usar 'asc' por defecto
-        if ($request->has('sortBy') && !$request->has('toggleDirection') && !$request->filled('direction')) {
-            $direction = 'asc';
-        } else {
-            // Obtener la dirección actual (por defecto 'asc')
-            $direction = $request->get('direction', 'asc');
-            
-            // Si se pulsó el botón de ordenación, alternar la dirección
-            if ($request->has('toggleDirection')) {
-                $direction = ($direction === 'asc') ? 'desc' : 'asc';
-            }
+        // Campo por el que ordenar (por defecto, 'address')
+        $sortField = $request->query('sortBy', 'address');
+
+        // Dirección de orden (por defecto, 'asc')
+        $sortDirection = $request->query('direction', 'asc');
+
+        // Validar que solo se pueda ordenar por ciertos campos permitidos
+        $allowedFields = ['address', 'price', 'rooms', 'available'];
+        if (!in_array($sortField, $allowedFields)) {
+            $sortField = 'address';
         }
-        
-        // Obtener propiedades ordenadas
-        $properties = Property::orderBy($sortBy, $direction)->paginate(10);
-        
-        return view('properties.index', compact('properties', 'sortBy', 'direction'));
+
+        // Obtener propiedades ordenadas dinámicamente
+        $properties = Property::orderBy($sortField, $sortDirection)->paginate(10);
+
+        return view('properties.index', compact('properties', 'sortField', 'sortDirection'));
     }
-    
+
     public function create()
     {
         return view('properties.create');

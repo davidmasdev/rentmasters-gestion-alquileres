@@ -21,14 +21,12 @@
             <option value="available" {{ request('sortBy') == 'available' ? 'selected' : '' }}>Available</option>
         </select>
         
-        {{-- Input oculto para enviar la dirección actual --}}
-        <input type="hidden" name="direction" value="{{ request('direction', 'asc') }}">
-        
-        {{-- Botón para alternar la dirección de ordenación --}}
-        <button type="submit" class="btn btn-secondary" name="toggleDirection" value="1">
-            {{ request('direction', 'asc') == 'asc' ? '↑ Ascending' : '↓ Descending' }}
-        </button>
-    </form>
+        {{-- Alternar dirección --}}
+        <input type="hidden" name="direction" value="{{ $sortDirection === 'asc' ? 'desc' : 'asc' }}">
+            <button type="submit" class="btn btn-primary">
+                Change order ({{ $sortDirection === 'asc' ? 'Ascending' : 'Descending' }})
+            </button>
+        </form>
 
     <table class="table table-striped">
         <thead>
