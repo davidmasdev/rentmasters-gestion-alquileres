@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PropertyController;
+use App\Http\Controllers\RentController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
@@ -15,6 +16,9 @@ Route::resource('users', UserController::class);
 
 // Rutas para propiedades
 Route::resource('properties', PropertyController::class);
+
+// Rutas para alquileres
+Route::resource('rents', RentController::class);
 
 // Rutas para el listado y borrado de roles
 Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
