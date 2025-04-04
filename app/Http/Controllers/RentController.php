@@ -33,11 +33,11 @@ class RentController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'cliente_id' => 'required|exists:clientes,id',
-            'vehiculo_id' => 'required|exists:vehiculos,id',
-            'fecha_inicio' => 'required|date',
-            'fecha_fin' => 'required|date|after:fecha_inicio',
-            'precio_total' => 'required|numeric|min:0',
+            'user_id' => 'required|exists:users,id',
+            'property_id' => 'required|exists:propierties,id',
+            'entryDate' => 'required|date',
+            'exitDate' => 'required|date|after:entryDate',
+            'total_price' => 'required|numeric|min:0',
         ]);
 
         $rent = Rent::create($request->all());

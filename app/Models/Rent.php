@@ -20,7 +20,7 @@ class Rent extends Model
         'propiedad_id',
     ];
 
-    protected $dates = ['fechaEntrada', 'fechaSalida'];
+    protected $date = ['fechaEntrada', 'fechaSalida'];
 
     /**
      * Relación con Usuario
