@@ -15,7 +15,7 @@
 
         <!-- CTA Section -->
         <div class="text-center">
-            <p class="mt-4 text-sm text-gray-500">DSS GRUPO 05 - RENTMASTERS</p>
+            <p class="mt-4 text-sm text-gray-500">DSS GRUPO 03 EQUIPO 3 - RENTMASTERS</p>
         </div>
     </div>
 </div>
