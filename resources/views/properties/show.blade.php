@@ -45,11 +45,6 @@
                 <p class="text-gray-700">{{ $property->available ? 'Yes' : 'No' }}</p>
             </div>
 
-            <div class="mb-4">
-                <h3 class="text-lg font-semibold">Owner:</h3>
-                <p class="text-gray-700">{{ $property->owners->name ?? 'Unknown' }}</p>
-            </div>
-
             <div class="flex justify-end gap-2">
                 <a href="{{ route('properties.edit', $property) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Edit</a>
                 <form action="{{ route('properties.destroy', $property) }}" method="POST" class="inline">
