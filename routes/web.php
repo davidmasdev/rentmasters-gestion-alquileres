@@ -6,10 +6,17 @@ use App\Http\Controllers\RentController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\RegistryController;
+
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry.form');
+Route::post('/registry', [RegistryController::class, 'store'])->name('registry.store');
+Route::get('/registry/success', [RegistryController::class, 'success'])->name('registry.success');
 
 // Rutas para usuarios
 Route::resource('users', UserController::class);
