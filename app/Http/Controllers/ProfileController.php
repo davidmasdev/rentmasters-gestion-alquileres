@@ -13,20 +13,25 @@ class ProfileController extends Controller
         return view('profile.show', compact('user'));
     }
 
+    public function edit()
+    {
+        $user = Auth::user();
+        return view('profile.edit', compact('user'));
+    }
+
     public function update(Request $request)
     {
         $user = Auth::user();
 
-        // Validar solo campos editables
         $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
-            'country' => 'nullable|string|max:255',
+            'country' => 'nullable|string|max:100',
         ]);
+        
 
-        // Actualizar campos permitidos
-        $user->update($request->only('name', 'phone', 'address', 'country'));
+        $user->update($request->only('phone', 'address', 'country'));
 
         return redirect()->route('profile.show')->with('success', 'Perfil actualizado correctamente.');
     }

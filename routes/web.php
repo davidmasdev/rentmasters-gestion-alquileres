@@ -19,10 +19,12 @@ Route::post('/registry', [RegistryController::class, 'store'])->name('registry.s
 Route::get('/registry/success', [RegistryController::class, 'success'])->name('registry.success');
 
 // Rutado para el perfil
-Route::middleware(['auth'])->group(function () {
-    Route::get('/perfil', [ProfileController::class, 'show'])->name('profile.show');
-    Route::post('/perfil', [ProfileController::class, 'update'])->name('profile.update');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
 });
+
 
 // Rutas para usuarios
 Route::resource('users', UserController::class);
