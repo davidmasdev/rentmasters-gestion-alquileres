@@ -7,7 +7,6 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RegistryController;
-
 use App\Http\Controllers\LoginController;
 
 Route::get('/', function () {
@@ -36,5 +35,5 @@ Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.de
 Route::resource('reviews', ReviewController::class);
 
 // Rutas para autenticación
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('auth.login');
-// Route::post('/login', [LoginController::class, 'login']);
+Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
+Route::post('/login', [LoginController::class, 'login']);

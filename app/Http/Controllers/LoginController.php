@@ -1,17 +1,29 @@
 <?php
-// filepath: /home/david/College/dss/DSS-G03E03-ProyectoRentMasters/app/Http/Controllers/Auth/LoginController.php
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+
 class LoginController extends Controller
 {
-    public function showLoginForm(): View
+    public function showForm()
     {
-        return view('auth.login');
+        return view('login.form');
     }
 
-    // public function login(Request $request)
-    // {
-    //     // Lógica para manejar el inicio de sesión
-    // }
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (auth()->attempt($credentials)) {
+            return redirect()->intended('/dashboard'); // Redirect to a dashboard or home page
+        }
+
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ]);
+    }
 }

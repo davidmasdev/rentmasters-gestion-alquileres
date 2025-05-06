@@ -1,3 +1,4 @@
+<!-- filepath: /home/david/College/dss/DSS-G03E03-ProyectoRentMasters/resources/views/auth/login.blade.php -->
 @extends('layouts.app')
 
 @section('content')
@@ -8,7 +9,7 @@
                 <img src="placeholder-image.png" alt="Logo" class="img-fluid" style="width: 100px;">
             </div>
             <h3 class="text-center mb-4">Iniciar sesión</h3>
-            <form action="{{ route('login') }}" method="POST">
+            <form action="{{ url('login') }}" method="POST">
                 @csrf
                 <div class="mb-3">
                     <label for="email" class="form-label">Correo electrónico</label>
@@ -26,7 +27,7 @@
             </form>
             <div class="text-center mt-3">
                 <p>¿Aún no tienes cuenta?</p>
-                <a href="{{ route('register') }}" class="btn btn-outline-secondary">Registrarse</a>
+                <a href="{{ url('registry') }}" class="btn btn-outline-secondary">Registrarse</a>
             </div>
         </div>
     </div>
