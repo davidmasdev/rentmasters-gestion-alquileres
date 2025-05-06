@@ -4,27 +4,46 @@
 <div class="container">
     <h1>Perfil de Usuario</h1>
 
-    <div class="card">
-        <div class="card-body">
-            <p><strong>Nombre:</strong> {{ $user->name }}</p>
-            <p><strong>Email:</strong> {{ $user->email }}</p>
-            <p><strong>NIF:</strong> {{ $user->NIF }}</p>
-            <p><strong>Teléfono:</strong> {{ $user->phone ?? 'No especificado' }}</p>
-            <p><strong>Dirección:</strong> {{ $user->address ?? 'No especificado' }}</p>
-            <p><strong>País:</strong> {{ $user->country ?? 'No especificado' }}</p>
-
-            <p><strong>Roles:</strong>
-                @if(!empty($user->roles))
-                    <ul>
-                        @foreach (json_decode($user->roles, true) as $roleId)
-                            <li>ID de Rol: {{ $roleId }}</li>
-                        @endforeach
-                    </ul>
-                @else
-                    No tiene roles asignados.
-                @endif
-            </p>
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
         </div>
-    </div>
+    @endif
+
+    <form method="POST" action="{{ route('profile.update') }}">
+        @csrf
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email (no editable)</label>
+            <input type="text" class="form-control" value="{{ $user->email }}" disabled>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">NIF (no editable)</label>
+            <input type="text" class="form-control" value="{{ $user->NIF }}" disabled>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="phone" class="form-control" value="{{ old('phone', $user->phone) }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Dirección</label>
+            <input type="text" name="address" class="form-control" value="{{ old('address', $user->address) }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">País</label>
+            <input type="text" name="country" class="form-control" value="{{ old('country', $user->country) }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Actualizar Perfil</button>
+    </form>
 </div>
 @endsection

@@ -18,9 +18,10 @@ Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry
 Route::post('/registry', [RegistryController::class, 'store'])->name('registry.store');
 Route::get('/registry/success', [RegistryController::class, 'success'])->name('registry.success');
 
-// Ruta para el perfil
+// Rutado para el perfil
 Route::middleware(['auth'])->group(function () {
-    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/perfil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::post('/perfil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 // Rutas para usuarios
