@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <h1>Add New Property</h1>
-    <form action="{{ route('properties.store') }}" method="POST">
+    <form action="{{ route('properties.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         
         <div class="mb-3">
@@ -57,6 +57,9 @@
             @error('available') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         
+        <label for="images">Imágenes de la propiedad:</label>
+        <input type="file" name="images[]" multiple>
+
         <button type="submit" class="btn btn-success">Save</button>
     </form>
 </div>

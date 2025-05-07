@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <h1>Edit property</h1>
-    <form action="{{ route('properties.update', $property) }}" method="POST">
+    <form action="{{ route('properties.update', $property) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         
@@ -57,6 +57,9 @@
             </select>
             @error('available') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+
+        <label for="images">Imágenes de la propiedad:</label>
+        <input type="file" name="images[]" multiple>
         
         <button type="submit" class="btn btn-success">Update</button>
     </form>

@@ -21,6 +21,10 @@ class Property extends Model
         'available',
     ];
 
+    protected $casts = [
+        'images' => 'array',
+    ];
+
     public function owner()
     {
         return $this->belongsTo(User::class, 'user_id');
