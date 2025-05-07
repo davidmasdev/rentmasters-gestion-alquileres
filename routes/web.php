@@ -6,13 +6,16 @@ use App\Http\Controllers\RentController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistryController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AuthController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index']);
+
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 
 Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry.form');
