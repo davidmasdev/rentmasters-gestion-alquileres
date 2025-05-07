@@ -6,12 +6,19 @@ use App\Http\Controllers\RentController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistryController;
+<<<<<<< HEAD
 use App\Http\Controllers\ProfileController;
+=======
+use App\Http\Controllers\LoginController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index']);
+>>>>>>> main
+
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 
 Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry.form');
@@ -41,3 +48,7 @@ Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.de
 
 // Rutas para reseñas
 Route::resource('reviews', ReviewController::class);
+
+// Rutas para autenticación
+Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
+Route::post('/login', [LoginController::class, 'login']);
