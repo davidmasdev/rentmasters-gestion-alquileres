@@ -19,7 +19,7 @@ class LoginController extends Controller
         ]);
 
         if (auth()->attempt($credentials)) {
-            return redirect()->intended('/dashboard'); // Redirect to a dashboard or home page
+            return redirect()->intended('/'); // Redirect to a dashboard or home page
         }
 
         return back()->withErrors([
