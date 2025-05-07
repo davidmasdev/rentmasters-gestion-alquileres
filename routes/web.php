@@ -27,6 +27,8 @@ Route::resource('users', UserController::class);
 
 // Rutas para propiedades
 Route::resource('properties', PropertyController::class);
+Route::get('/properties/{id}', [PropertyController::class, 'show'])->name('properties.show');
+
 
 // Rutas para alquileres
 Route::resource('rents', RentController::class);
