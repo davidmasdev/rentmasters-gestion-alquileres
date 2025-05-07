@@ -45,10 +45,15 @@
                     <h3 class="text-lg font-semibold">Bathrooms:</h3>
                     <p class="text-gray-700">{{ $property->bathrooms }}</p>
                 </div>
-
+                <!--
                 <div class="mb-4">
                     <h3 class="text-lg font-semibold">Available:</h3>
                     <p class="text-gray-700">{{ $property->available ? 'Yes' : 'No' }}</p>
+                </div>-->
+
+                <div class="mb-4">
+                    <h3 class="text-lg font-semibold">Average rating:</h3>
+                    <p class="text-lg text-gray-800 font-semibold"><p>{{ $property->reviewCount() }} reviews &bullet; Avg: {{ number_format($property->averageRating(), 1) }} / 5</p></p>
                 </div>
             </div>
 
