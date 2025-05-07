@@ -43,9 +43,22 @@ class PropertyController extends Controller
             'rooms' => 'required|integer|min:1',
             'bathrooms' => 'required|integer|min:1',
             'available' => 'boolean',
+            'images' => 'required|array|min:1',
+            'images.*' => 'image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
-        $request->merge(['user_id' => rand(1, 6)]);
+        $imagePaths = [];
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('properties', 'public'); // Guarda en storage/app/public/properties
+                $imagePaths[] = $path;
+            }
+        }
+
+        $request->merge(['user_id' => rand(1, 6),
+                        'images' => $imagePaths
+                    ]);
         
         Property::create($request->all());
 
@@ -68,8 +81,21 @@ class PropertyController extends Controller
             'rooms' => 'required|integer|min:1',
             'bathrooms' => 'required|integer|min:1',
             'available' => 'boolean',
+            'images' => 'required|array|min:1',
+            'images.*' => 'image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
+        $imagePaths = [];
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('properties', 'public');
+                $imagePaths[] = $path;
+            }
+        }
+
+        $property->images = json_encode($imagePaths);
+        
         $property->update($validated);
 
         return redirect()->route('properties.index')->with('success', 'Property updated successfully!');
