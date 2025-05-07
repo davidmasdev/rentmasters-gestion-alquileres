@@ -51,10 +51,12 @@ class PropertyController extends Controller {
         return redirect()->route('properties.index')->with('success', 'Property created successfully!');
     }
 
-    public function show(Property $property)
+    public function show($id)
     {
+        $property = Property::with(['owner', 'reviews.user'])->findOrFail($id);
         return view('properties.show', compact('property'));
     }
+
 
     public function edit(Property $property)
     {
