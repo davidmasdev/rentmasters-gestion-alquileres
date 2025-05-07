@@ -8,6 +8,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RegistryController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -37,3 +38,5 @@ Route::resource('reviews', ReviewController::class);
 // Rutas para autenticación
 Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
 Route::post('/login', [LoginController::class, 'login']);
+
+Route::get('logout', '\App\Http\Controllers\LoginController@logout');
