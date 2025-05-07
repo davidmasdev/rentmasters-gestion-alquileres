@@ -21,9 +21,9 @@ class Property extends Model
         'available',
     ];
 
-    public function owners()
+    public function owner()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function rents()
