@@ -7,12 +7,19 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RegistryController;
+use App\Http\Controllers\LoginController;
 
 Route::get('/', [HomeController::class, 'index']);
 
 // Route::get('/', function () {
 //     return view('welcome');
 // });
+
+
+Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry.form');
+Route::post('/registry', [RegistryController::class, 'store'])->name('registry.store');
+Route::get('/registry/success', [RegistryController::class, 'success'])->name('registry.success');
 
 // Rutas para usuarios
 Route::resource('users', UserController::class);
@@ -29,3 +36,7 @@ Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.de
 
 // Rutas para reseñas
 Route::resource('reviews', ReviewController::class);
+
+// Rutas para autenticación
+Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
+Route::post('/login', [LoginController::class, 'login']);

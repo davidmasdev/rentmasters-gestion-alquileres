@@ -11,27 +11,33 @@ class UserController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-{
+    {
     $query = User::query();
-    
-    // Handle search
-    if ($request->has('search_field') && $request->has('search_term') && !empty($request->search_term)) {
+
+    // Búsqueda
+    if ($request->has('search_field') && $request->filled('search_term')) {
         $searchField = $request->search_field;
         $searchTerm = $request->search_term;
-        
+
         if (in_array($searchField, ['name', 'email'])) {
             $query->where($searchField, 'like', "%{$searchTerm}%");
         }
     }
-    
-    // Handle sorting
-    $sortBy = $request->sortBy ?? 'name';
-    $direction = $request->direction ?? 'asc';
-    
-    $users = $query->orderBy($sortBy, $direction)->paginate(10);
-    
+
+    // Orden
+    $sortBy = $request->get('sortBy', 'name');
+    $direction = $request->get('direction', 'asc');
+
+    // APLICAMOS el orden antes de paginar
+    $query->orderBy($sortBy, $direction);
+
+    // Paginación
+    $users = $query->paginate(10)->appends($request->all());
+
     return view('users.index', compact('users'));
-}
+    }
+
+
 
 
     /**
@@ -52,13 +58,14 @@ class UserController extends Controller
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email',
-        'NIF' => 'required|string|max:10',
-        'phone' => 'required|string|max:20',
+        'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF',
+        'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
         'address' => 'required|string|max:255',
         'country' => 'required|string|max:255',
         'password' => 'required|string|min:8',
         'roles' => 'required|array',
     ]);
+    
 
     $user = new \App\Models\User();
     $user->name = $validated['name'];
@@ -71,7 +78,8 @@ class UserController extends Controller
     $user->roles = json_encode($validated['roles']);
     $user->save();
 
-    return redirect()->route('users.index')->with('success', 'User created successfully!');
+    return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
+    ->with('success', 'User created successfully!');
 }
 
 
@@ -105,13 +113,14 @@ class UserController extends Controller
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email,' . $id,
-        'NIF' => 'required|string|max:10',
-        'phone' => 'required|string|max:20',
+        'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF',
+        'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
         'address' => 'required|string|max:255',
         'country' => 'required|string|max:255',
-        'password' => 'nullable|string|min:8', // <- Opcional
+        'password' => 'nullable|string|min:8',
         'roles' => 'required|array',
     ]);
+    
 
     $user = User::findOrFail($id);
     $user->name = $validated['name'];
@@ -129,7 +138,8 @@ class UserController extends Controller
     $user->roles = json_encode($validated['roles']);
     $user->save();
 
-    return redirect()->route('users.index')->with('success', 'User updated successfully!');
+    return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
+    ->with('success', 'User updated successfully!');
 }
 
 

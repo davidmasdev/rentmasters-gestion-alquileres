@@ -5,8 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Property;
 
-class PropertyController extends Controller
-{
+class PropertyController extends Controller {
     public function index(Request $request)
     {
         // Campo por el que ordenar (por defecto, 'address')
@@ -63,6 +62,11 @@ class PropertyController extends Controller
         Property::create($request->all());
 
         return redirect()->route('properties.index')->with('success', 'Property created successfully!');
+    }
+
+    public function show(Property $property)
+    {
+        return view('properties.show', compact('property'));
     }
 
     public function edit(Property $property)

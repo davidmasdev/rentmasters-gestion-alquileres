@@ -50,14 +50,25 @@
         </div>
 
         <div class="mb-3">
-            <label for="roles" class="form-label">Roles</label>
-            <select name="roles[]" class="form-control" multiple required>
-                <option value="1">Admin</option>
-                <option value="2">Owner</option>
-                <option value="3">Client</option>
-            </select>
-            @error('roles') <div class="text-danger">{{ $message }}</div> @enderror
-        </div>
+    <label class="form-label">Roles</label>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="roles[]" value="1" id="role_admin"
+               {{ isset($user) && in_array(1, json_decode($user->roles)) ? 'checked' : '' }}>
+        <label class="form-check-label" for="role_admin">Admin</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="roles[]" value="2" id="role_owner"
+               {{ isset($user) && in_array(2, json_decode($user->roles)) ? 'checked' : '' }}>
+        <label class="form-check-label" for="role_owner">Owner</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="roles[]" value="3" id="role_client"
+               {{ isset($user) && in_array(3, json_decode($user->roles)) ? 'checked' : '' }}>
+        <label class="form-check-label" for="role_client">Client</label>
+    </div>
+    @error('roles') <div class="text-danger">{{ $message }}</div> @enderror
+</div>
+
 
         <button type="submit" class="btn btn-success">Save</button>
     </form>

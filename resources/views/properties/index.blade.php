@@ -35,7 +35,7 @@
                 <th>Description</th>
                 <th>Address</th>
                 <th>Price (€)</th>
-                <th>Meters</th>
+                <th>Meters (m²)</th>
                 <th>Rooms</th>
                 <th>Bathrooms</th>
                 <th>Available</th>
@@ -54,6 +54,7 @@
                 <td>{{ $property->bathrooms }}</td>
                 <td>{{ $property->available ? 'Yes' : 'No' }}</td>
                 <td>
+                    <a href="{{ route('properties.show', $property) }}" class="btn btn-primary btn-sm">View</a>
                     <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">Edit</a>
                     <form action="{{ route('properties.destroy', $property) }}" method="POST" style="display:inline;">
                         @csrf
