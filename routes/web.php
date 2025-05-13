@@ -8,13 +8,10 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistryController;
-<<<<<<< HEAD
 use App\Http\Controllers\ProfileController;
-=======
 use App\Http\Controllers\LoginController;
 
 Route::get('/', [HomeController::class, 'index']);
->>>>>>> main
 
 // Route::get('/', function () {
 //     return view('welcome');
