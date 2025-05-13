@@ -53,4 +53,5 @@ Route::resource('reviews', ReviewController::class);
 Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
 Route::post('/login', [LoginController::class, 'login']);
 
-Route::get('logout', '\App\Http\Controllers\LoginController@logout');
+//Route::get('logout', '\App\Http\Controllers\LoginController@logout');
+Route::get('logout', [LoginController::class, 'logout'])->name('logout');
