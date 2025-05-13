@@ -21,6 +21,10 @@ class Property extends Model
         'available',
     ];
 
+    protected $casts = [
+        'images' => 'array',
+    ];
+
     public function owner()
     {
         return $this->belongsTo(User::class, 'user_id');
@@ -29,5 +33,20 @@ class Property extends Model
     public function rents()
     {
         return $this->hasMany(Rent::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function reviewCount()
+    {
+        return $this->reviews()->count();
+    }
+
+    public function averageRating()
+    {
+        return $this->reviews()->avg('rating');
     }
 }
