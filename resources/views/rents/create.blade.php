@@ -14,7 +14,7 @@
         
         <div class="mb-3">
             <label for="exit_date" class="form-label">Exit date</label>
-            <input value="{{ $errors->has('exit_date') ? '' : old('exit_date', $rent->exit_date ?? '') }}" type="date" class="form-control @error('exit_date') is-invalid @enderror" name="entry_date" required>
+            <input value="{{ $errors->has('exit_date') ? '' : old('exit_date', $rent->exit_date ?? '') }}" type="date" class="form-control @error('exit_date') is-invalid @enderror" name="exit_date" required>
             @error('exit_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         

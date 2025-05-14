@@ -5,7 +5,7 @@
     <div class="text-center">
         <h2 class="text-success mb-4">¡Registro completado con éxito!</h2>
         <p class="mb-4">Gracias por unirte a nuestra plataforma. Ya puedes comenzar a utilizar tu cuenta.</p>
-        <a href="{{ route('users.index') }}" class="btn btn-primary">Ir a la página de inicio de sesión</a>
+        <a href="{{ route('login.form') }}" class="btn btn-primary">Inicia de sesión</a>
     </div>
 </div>
 @endsection

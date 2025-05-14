@@ -107,13 +107,13 @@ class UserController extends Controller
     public function update(Request $request, $id)
 {
     
-
+    $user = User::findOrFail($id);
 
 
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email,' . $id,
-        'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF',
+        'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF' . $user->id,
         'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
         'address' => 'required|string|max:255',
         'country' => 'required|string|max:255',
@@ -122,7 +122,7 @@ class UserController extends Controller
     ]);
     
 
-    $user = User::findOrFail($id);
+    
     $user->name = $validated['name'];
     $user->email = $validated['email'];
     $user->NIF = $validated['NIF'];
