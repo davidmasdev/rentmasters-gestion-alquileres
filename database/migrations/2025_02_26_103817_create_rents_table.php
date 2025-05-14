@@ -18,6 +18,7 @@ return new class extends Migration
             $table->date('entryDate');
             $table->date('exitDate');
             $table->integer('days');
+            $table->integer('guests');
             $table->float('total_price');
             $table->string('status');
             $table->timestamps();
