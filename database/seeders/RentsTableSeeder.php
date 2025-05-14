@@ -17,6 +17,7 @@ class RentsTableSeeder extends Seeder
             $clientId = rand(2, 6); // Client IDs (2-6)
             $propertyId = rand(1, 10); // Property IDs (1-10)
             $days = rand(1, 14);
+            $guest = rand(1, 10);
 
             // Random dates in the last 6 months and next 6 months
             $startOffset = rand(-180, 180); // Days relative to today
@@ -33,6 +34,7 @@ class RentsTableSeeder extends Seeder
                 'entryDate' => $checkin_date,
                 'exitDate' => $checkout_date,
                 'days' => $days,
+                'guests' => $guest,
                 'total_price' => $totalPrice,
                 'status' => $startOffset < 0 ? 'Completed' : ($startOffset < 30 ? 'Confirmed' : 'Pending'),
                 'created_at' => now(),

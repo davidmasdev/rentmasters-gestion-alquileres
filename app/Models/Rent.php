@@ -13,6 +13,7 @@ class Rent extends Model
         'entryDate',
         'exitDate',
         'days',
+        'guests',
         'total_price',
         'status',
         'user_id',
