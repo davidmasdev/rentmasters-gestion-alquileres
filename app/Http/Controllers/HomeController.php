@@ -9,7 +9,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $properties = Property::with('owner')->get();
+        $properties = Property::with('owner')->paginate(9);
 
         return view('home', compact('properties'));
     }
@@ -56,7 +56,7 @@ class HomeController extends Controller
         }
 
         // Obtener propiedades con relación owner
-        $properties = $query->with('owner')->get();
+        $properties = $query->with('owner')->paginate(9);
 
         return view('home', compact('properties'));
     }

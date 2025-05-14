@@ -13,8 +13,8 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AuthController;
 
 
-Route::get('/', [HomeController::class, 'index']);
-Route::get('/', [HomeController::class, 'search'])->name('home.search');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/search', [HomeController::class, 'search'])->name('home.search');
 // Route::get('/', [HomeController::class, 'search']);
 
 
