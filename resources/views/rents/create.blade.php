@@ -23,6 +23,12 @@
             <input value="{{ $errors->has('days') ? '' : old('days', $rent->days ?? '') }}" type="number" step="any" class="form-control @error('days') is-invalid @enderror" name="days" required>
             @error('days') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
+
+        <div class="mb-3">
+            <label for="guests" class="form-label">Guests</label>
+            <input value="{{ $errors->has('guests') ? '' : old('guests', $rent->guests ?? '') }}" type="number" step="any" class="form-control @error('guests') is-invalid @enderror" name="guests" required>
+            @error('guests') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
         
         <div class="mb-3">
             <label for="total_price" class="form-label">Total price</label>

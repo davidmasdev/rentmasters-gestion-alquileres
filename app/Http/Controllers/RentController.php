@@ -37,6 +37,7 @@ class RentController extends Controller
             'property_id' => 'required|exists:propierties,id',
             'entryDate' => 'required|date',
             'exitDate' => 'required|date|after:entryDate',
+            'guests' => 'required|number|min:1',
             'total_price' => 'required|numeric|min:0',
         ]);
 

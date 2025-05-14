@@ -13,7 +13,7 @@
 
             @if($firstImage)
                 <div class="col-md-4">
-                    <a href="{{ route('properties.index', $property->id) }}" class="text-decoration-none text-dark">
+                    <a href="{{ route('properties.show', $property->id) }}" class="text-decoration-none text-dark">
                         <div class="card mb-4 shadow-sm h-100">
                             <img src="{{ asset('storage/' . $firstImage) }}" class="card-img-top" alt="Imagen de {{ $property->title }}">
                             <div class="card-body">
