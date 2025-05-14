@@ -8,6 +8,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistryController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AuthController;
 
@@ -25,6 +26,14 @@ Route::get('/', [HomeController::class, 'search'])->name('home.search');
 Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry.form');
 Route::post('/registry', [RegistryController::class, 'store'])->name('registry.store');
 Route::get('/registry/success', [RegistryController::class, 'success'])->name('registry.success');
+
+// Rutado para el perfil
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
+});
+
 
 // Rutas para usuarios
 Route::resource('users', UserController::class);
@@ -48,4 +57,8 @@ Route::resource('reviews', ReviewController::class);
 Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
 Route::post('/login', [LoginController::class, 'login']);
 
-Route::get('logout', '\App\Http\Controllers\LoginController@logout');
+//Route::get('logout', '\App\Http\Controllers\LoginController@logout');
+Route::get('logout', [LoginController::class, 'logout'])->name('logout');
+
+
+Route::get('/mis-reservas', [RentController::class, 'misReservas'])->name('mis.reservas');

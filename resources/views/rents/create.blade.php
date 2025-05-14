@@ -14,7 +14,7 @@
         
         <div class="mb-3">
             <label for="exit_date" class="form-label">Exit date</label>
-            <input value="{{ $errors->has('exit_date') ? '' : old('exit_date', $rent->exit_date ?? '') }}" type="date" class="form-control @error('exit_date') is-invalid @enderror" name="entry_date" required>
+            <input value="{{ $errors->has('exit_date') ? '' : old('exit_date', $rent->exit_date ?? '') }}" type="date" class="form-control @error('exit_date') is-invalid @enderror" name="exit_date" required>
             @error('exit_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         
@@ -22,6 +22,12 @@
             <label for="days" class="form-label">Days</label>
             <input value="{{ $errors->has('days') ? '' : old('days', $rent->days ?? '') }}" type="number" step="any" class="form-control @error('days') is-invalid @enderror" name="days" required>
             @error('days') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="guests" class="form-label">Guests</label>
+            <input value="{{ $errors->has('guests') ? '' : old('guests', $rent->guests ?? '') }}" type="number" step="any" class="form-control @error('guests') is-invalid @enderror" name="guests" required>
+            @error('guests') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         
         <div class="mb-3">

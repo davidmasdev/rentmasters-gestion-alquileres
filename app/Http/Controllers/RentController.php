@@ -37,6 +37,7 @@ class RentController extends Controller
             'property_id' => 'required|exists:propierties,id',
             'entryDate' => 'required|date',
             'exitDate' => 'required|date|after:entryDate',
+            'guests' => 'required|number|min:1',
             'total_price' => 'required|numeric|min:0',
         ]);
 
@@ -87,4 +88,21 @@ class RentController extends Controller
         $rent->delete();
         return redirect()->route('rents.index');
     }
+    public function misReservas()
+    {
+        $user = auth()->user();
+
+
+        if (!$user) {
+            return redirect()->route('login.form')->with('error', 'Debes iniciar sesión para ver tus reservas.');
+        }
+
+        $reservas = Rent::with('propiedad')
+            ->where('user_id', $user->id)
+            ->orderByDesc('entryDate')
+            ->get();
+
+        return view('MisReservas.misReservas', compact('reservas'));
+    }
+
 }
