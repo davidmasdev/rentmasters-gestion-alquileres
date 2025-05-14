@@ -11,7 +11,11 @@ use App\Http\Controllers\RegistryController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AuthController;
 
+
 Route::get('/', [HomeController::class, 'index']);
+Route::get('/', [HomeController::class, 'search'])->name('home.search');
+// Route::get('/', [HomeController::class, 'search']);
+
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -27,8 +31,8 @@ Route::resource('users', UserController::class);
 
 // Rutas para propiedades
 Route::resource('properties', PropertyController::class);
-Route::get('/properties/{id}', [PropertyController::class, 'show'])->name('properties.show');
-
+// Route::get('/properties/{id}', [PropertyController::class, 'show'])->name('properties.show');
+// Route::get('/properties', [PropertyController::class, 'search']);
 
 // Rutas para alquileres
 Route::resource('rents', RentController::class);
