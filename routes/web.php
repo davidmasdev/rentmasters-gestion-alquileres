@@ -45,3 +45,5 @@ Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
 Route::post('/login', [LoginController::class, 'login']);
 
 Route::get('logout', '\App\Http\Controllers\LoginController@logout');
+
+Route::get('/mis-reservas', [RentController::class, 'misReservas'])->name('mis.reservas');

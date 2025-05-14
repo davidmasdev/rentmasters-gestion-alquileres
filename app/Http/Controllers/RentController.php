@@ -88,4 +88,21 @@ class RentController extends Controller
         $rent->delete();
         return redirect()->route('rents.index');
     }
+    public function misReservas()
+    {
+        $user = auth()->user();
+
+
+        if (!$user) {
+            return redirect()->route('login.form')->with('error', 'Debes iniciar sesión para ver tus reservas.');
+        }
+
+        $reservas = Rent::with('propiedad')
+            ->where('user_id', $user->id)
+            ->orderByDesc('entryDate')
+            ->get();
+
+        return view('MisReservas.misReservas', compact('reservas'));
+    }
+
 }

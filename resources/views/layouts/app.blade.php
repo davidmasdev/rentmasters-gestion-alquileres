@@ -16,6 +16,7 @@
             <a class="navbar-brand" href="/rents">Rent</a>
             <a class="navbar-brand" href="/roles">Roles</a>
             <a class="navbar-brand" href="/reviews">Reviews</a>
+            <a class="navbar-brand" href="/mis-reservas">My rents</a>
         </div>
     </nav>
 
