@@ -8,24 +8,24 @@
 
 @section('content')
 <div class="container">
-    <h1 class="h2 mb-5">Your Properties</h1>
-    <a href="{{ route('properties.create') }}" class="btn btn-primary mb-3">Add new property</a>
+    <h1 class="h2 mb-5">Tus propiedades</h1>
+    <a href="{{ route('properties.create') }}" class="btn btn-primary mb-3">Publicar propiedad</a>
 
     @if($properties->isEmpty())
-        <p>You have not created any properties yet.</p>
+        <p>Aún no has creado ninguna propiedad.</p>
     @else
         <table class="table table-striped">
             <thead>
                 <tr>
-                    <th>Title</th>
-                    <th>Description</th>
-                    <th>Address</th>
-                    <th>Price (€)</th>
-                    <th>Meters (m²)</th>
-                    <th>Rooms</th>
-                    <th>Bathrooms</th>
-                    <th>Available</th>
-                    <th>Actions</th>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Dirección</th>
+                    <th>Precio (€)</th>
+                    <th>Metros (m²)</th>
+                    <th>Habitaciones</th>
+                    <th>Baños</th>
+                    <th>Disponible</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -40,12 +40,12 @@
                     <td>{{ $property->bathrooms }}</td>
                     <td>{{ $property->available ? 'Yes' : 'No' }}</td>
                     <td>
-                        <a href="{{ route('properties.show', $property) }}" class="btn btn-primary btn-sm">View</a>
-                        <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ route('properties.show', $property) }}" class="btn btn-primary btn-sm">Ver</a>
+                        <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">Editar</a>
                         <form action="{{ route('properties.destroy', $property) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Eliminar</button>
                         </form>
                     </td>
                 </tr>

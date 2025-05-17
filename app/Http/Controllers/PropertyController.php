@@ -63,7 +63,7 @@ class PropertyController extends Controller {
         
         Property::create($request->all());
 
-        return redirect()->route('properties.index')->with('success', 'Property created successfully!');
+        return redirect()->route('properties.personal')->with('success', 'Property created successfully!');
     }
 
     public function show($id)
