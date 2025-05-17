@@ -62,3 +62,4 @@ Route::get('logout', [LoginController::class, 'logout'])->name('logout');
 
 
 Route::get('/mis-reservas', [RentController::class, 'misReservas'])->name('mis.reservas');
+Route::get('/my-properties', [PropertyController::class, 'personal'])->name('properties.personal')->middleware('auth');

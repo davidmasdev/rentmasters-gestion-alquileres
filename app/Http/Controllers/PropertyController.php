@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Property;
+use Illuminate\Support\Facades\Auth;
 
 class PropertyController extends Controller {
     public function index(Request $request)
@@ -55,9 +56,10 @@ class PropertyController extends Controller {
             }
         }
 
-        $request->merge(['user_id' => rand(1, 6),
-                        'images' => $imagePaths
-                    ]);
+        $request->merge([
+            'user_id' => Auth::id(),
+            'images' => $imagePaths
+        ]);
         
         Property::create($request->all());
 
@@ -117,5 +119,13 @@ class PropertyController extends Controller {
         $property->delete();
 
         return redirect()->route('properties.index')->with('success', 'Property deleted successfully!');
+    }
+
+    public function personal()
+    {
+        $user = Auth::user();
+        $properties = Property::where('user_id', $user->id)->get();
+
+        return view('properties.personal', compact('properties'));
     }
 }
