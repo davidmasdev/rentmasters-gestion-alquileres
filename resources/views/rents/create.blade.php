@@ -1,51 +1,94 @@
-@extends('layouts.app')
+    @extends('layouts.app')
 
-@section('content')
-<div class="container">
-    <h1>Add New Rent</h1>
-    <form action="{{ route('rents.store') }}" method="POST">
-        @csrf
-        
-        <div class="mb-3">
-            <label for="entry_date" class="form-label">Entry date</label>
-            <input value="{{ $errors->has('entry_date') ? '' : old('entry_date', $rent->entry_date ?? '') }}" type="date" class="form-control @error('entry_date') is-invalid @enderror" name="entry_date" required>
-            @error('entry_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
-        
-        <div class="mb-3">
-            <label for="exit_date" class="form-label">Exit date</label>
-            <input value="{{ $errors->has('exit_date') ? '' : old('exit_date', $rent->exit_date ?? '') }}" type="date" class="form-control @error('exit_date') is-invalid @enderror" name="exit_date" required>
-            @error('exit_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
-        
-        <div class="mb-3">
-            <label for="days" class="form-label">Days</label>
-            <input value="{{ $errors->has('days') ? '' : old('days', $rent->days ?? '') }}" type="number" step="any" class="form-control @error('days') is-invalid @enderror" name="days" required>
-            @error('days') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
+    @section('content')
+    <div class="container">
+        <h1>Add New Rent</h1>
+        <form action="{{ route('rents.store') }}" method="POST" id="rentForm">
+            @csrf
 
-        <div class="mb-3">
-            <label for="guests" class="form-label">Guests</label>
-            <input value="{{ $errors->has('guests') ? '' : old('guests', $rent->guests ?? '') }}" type="number" step="any" class="form-control @error('guests') is-invalid @enderror" name="guests" required>
-            @error('guests') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
-        
-        <div class="mb-3">
-            <label for="total_price" class="form-label">Total price</label>
-            <input value="{{ $errors->has('total_price') ? '' : old('total_price', $rent->total_price ?? '') }}" type="number" step="any" class="form-control @error('total_price') is-invalid @enderror" name="total_price" required>
-            @error('total_price') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
-        
-        <div class="mb-3">
-            <label for="status" class="form-label">Status</label>
-            <select class="form-control @error('status') is-invalid @enderror" name="status">
-                <option value="1" {{ old('status') == '1' ? 'selected' : '' }}>Available</option>
-                <option value="0" {{ old('status') == '0' ? 'selected' : '' }}>Not available</option>
-            </select>
-            @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
-        
-        <button type="submit" class="btn btn-success">Save</button>
-    </form>
-</div>
-@endsection
+            <div class="mb-3">
+                <label for="property_id" class="form-label">Property</label>
+                <select class="form-select @error('property_id') is-invalid @enderror" name="property_id" id="property_id" required>
+                    <option value="">Choose a property</option>
+                    @foreach($availableProperties as $property)
+                        <option value="{{ $property->id }}" data-price="{{ $property->price ?? 0 }}">
+                            {{ $property->title ?? 'Unnamed property' }} - €{{ number_format($property->price ?? 0, 2) }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('property_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="entryDate" class="form-label">Entry date</label>
+                <input type="date" class="form-control @error('entryDate') is-invalid @enderror"
+                    name="entryDate" id="entryDate" required>
+                @error('entryDate') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="exitDate" class="form-label">Exit date</label>
+                <input type="date" class="form-control @error('exitDate') is-invalid @enderror"
+                    name="exitDate" id="exitDate" required>
+                @error('exitDate') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="guests" class="form-label">Number of guests</label>
+                <input type="number" class="form-control @error('guests') is-invalid @enderror"
+                    name="guests" id="guests" min="1" required>
+                @error('guests') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+
+            <input type="hidden" name="days" id="days">
+
+            <div class="mb-3">
+                <label for="price_preview" class="form-label">Total price</label>
+                <input type="text" class="form-control" id="price_preview" readonly>
+                <input type="hidden" name="total_price" id="total_price">
+            </div>
+
+            <button type="submit" class="btn btn-success">Save</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const entryDate = document.getElementById('entryDate');
+            const exitDate = document.getElementById('exitDate');
+            const propertySelect = document.getElementById('property_id');
+            const guestsInput = document.getElementById('guests');
+            const daysInput = document.getElementById('days');
+            const totalPriceInput = document.getElementById('total_price');
+            const pricePreview = document.getElementById('price_preview');
+
+            function calculateTotal() {
+                const entry = new Date(entryDate.value);
+                const exit = new Date(exitDate.value);
+                const guests = parseInt(guestsInput.value);
+                const selectedOption = propertySelect.selectedOptions[0];
+                const pricePerPersonPerDay = parseFloat(selectedOption?.dataset.price || 0);
+
+                if (!isNaN(entry) && !isNaN(exit) && !isNaN(guests) && pricePerPersonPerDay > 0) {
+                    const timeDiff = exit - entry;
+                    const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                    if (days > 0 && guests > 0) {
+                        const total = days * guests * pricePerPersonPerDay;
+                        daysInput.value = days;
+                        totalPriceInput.value = total.toFixed(2);
+                        pricePreview.value = `€${total.toFixed(2)}`;
+                    } else {
+                        daysInput.value = '';
+                        totalPriceInput.value = '';
+                        pricePreview.value = '';
+                    }
+                }
+            }
+
+            entryDate.addEventListener('change', calculateTotal);
+            exitDate.addEventListener('change', calculateTotal);
+            propertySelect.addEventListener('change', calculateTotal);
+            guestsInput.addEventListener('input', calculateTotal);
+        });
+    </script>
+    @endsection

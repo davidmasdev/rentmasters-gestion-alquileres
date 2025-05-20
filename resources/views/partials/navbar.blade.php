@@ -18,7 +18,7 @@
 
             @elseif(in_array(2, json_decode(auth()->user()->roles ?? '[]'))) {{-- Propietario --}}
                 <a class="nav-link" href="/properties/create">Publicar Propiedad</a>
-                <a class="nav-link" href="/properties">Mis Propiedades</a>
+                <a class="nav-link" href="/my-properties">Mis Propiedades</a>
 
             @else {{-- Usuario general --}}
                 {{-- <a class="nav-link" href="/rents">Mis Alquileres</a> --}}

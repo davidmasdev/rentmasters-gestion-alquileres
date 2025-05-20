@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Rent;
+use App\Models\Property;
 
 class RentController extends Controller
 {
@@ -24,7 +25,10 @@ class RentController extends Controller
      */
     public function create()
     {
-        return view('rents.create');
+        
+        // Obtener propiedades disponibles (ajusta el criterio si es necesario)
+        $availableProperties = Property::all();
+        return view('rents.create', compact('availableProperties'));
     }
 
     /**
@@ -33,16 +37,35 @@ class RentController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'user_id' => 'required|exists:users,id',
-            'property_id' => 'required|exists:propierties,id',
-            'entryDate' => 'required|date',
+            'property_id' => 'required|exists:properties,id',
+            'entryDate' => 'required|date|after_or_equal:today',
             'exitDate' => 'required|date|after:entryDate',
-            'guests' => 'required|number|min:1',
+            'guests' => 'required|integer|min:1',
             'total_price' => 'required|numeric|min:0',
         ]);
 
-        $rent = Rent::create($request->all());
-        return redirect()->route('rents.index');
+        // Obtener propiedad y calcular días
+        $property = Property::findOrFail($request->property_id);
+        $entry = new \DateTime($request->entryDate);
+        $exit = new \DateTime($request->exitDate);
+        $days = $entry->diff($exit)->days;
+
+        // Calcular precio total
+        $totalPrice = $days * $property->price * $request->guests;
+
+        // Crear el alquiler
+        $rent = Rent::create([
+            'user_id' => 1,
+            'property_id' => $property->id,
+            'entryDate' => $request->entryDate,
+            'exitDate' => $request->exitDate,
+            'guests' => $request->guests,
+            'days' => $days,
+            'total_price' => $totalPrice,
+            'status' => 'Pending',
+        ]);
+
+        return redirect()->route('rents.index')->with('success', 'Rent created successfully.');
     }
 
     /**
@@ -66,18 +89,36 @@ class RentController extends Controller
     /**
      * Actualiza un alquiler existente.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Rent $rent)
     {
-        $rent = Rent::findOrFail($id);
-        
         $request->validate([
-            'fecha_fin' => 'date|after:fecha_inicio',
-            'precio_total' => 'numeric|min:0',
+            'entryDate' => 'required|date|after_or_equal:today',
+            'exitDate' => 'required|date|after:entryDate',
+            'guests' => 'required|integer|min:1',
+            'property_id' => 'required|exists:properties,id',
         ]);
-        
-        $rent->update($request->all());
-        return redirect()->route('rents.index');
+
+        $property = Property::findOrFail($request->property_id);
+        $entry = new \DateTime($request->entryDate);
+        $exit = new \DateTime($request->exitDate);
+        $days = $entry->diff($exit)->days;
+
+        $totalPrice = $days * $property->price * $request->guests;
+
+        $rent->update([
+            'property_id' => $property->id,
+            'entryDate' => $request->entryDate,
+            'exitDate' => $request->exitDate,
+            'guests' => $request->guests,
+            'days' => $days,
+            'total_price' => $totalPrice,
+            'status' => 'Pending',
+        ]);
+
+        return redirect()->route('rents.index')->with('success', 'Reserva actualizada correctamente');
     }
+
+    
 
     /**
      * Elimina un alquiler.
@@ -90,8 +131,7 @@ class RentController extends Controller
     }
     public function misReservas()
     {
-        $user = auth()->user();
-
+        $user = null;
 
         if (!$user) {
             return redirect()->route('login.form')->with('error', 'Debes iniciar sesión para ver tus reservas.');
@@ -104,5 +144,4 @@ class RentController extends Controller
 
         return view('MisReservas.misReservas', compact('reservas'));
     }
-
 }

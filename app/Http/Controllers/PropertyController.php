@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Property;
+use Illuminate\Support\Facades\Auth;
 
 class PropertyController extends Controller {
     public function index(Request $request)
@@ -55,13 +56,14 @@ class PropertyController extends Controller {
             }
         }
 
-        $request->merge(['user_id' => rand(1, 6),
-                        'images' => $imagePaths
-                    ]);
+        $request->merge([
+            'user_id' => Auth::id(),
+            'images' => $imagePaths
+        ]);
         
         Property::create($request->all());
 
-        return redirect()->route('properties.index')->with('success', 'Property created successfully!');
+        return redirect()->route('properties.personal')->with('success', 'Property created successfully!');
     }
 
     public function show($id)
@@ -86,31 +88,44 @@ class PropertyController extends Controller {
             'meters' => 'required|numeric|min:1',
             'rooms' => 'required|integer|min:1',
             'bathrooms' => 'required|integer|min:1',
-            'available' => 'boolean',
-            'images' => 'required|array|min:1',
+            'available' => 'required|boolean',
+            'images' => 'sometimes|array',
             'images.*' => 'image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
-        $imagePaths = [];
-
+        
         if ($request->hasFile('images')) {
+            $imagePaths = [];
             foreach ($request->file('images') as $image) {
                 $path = $image->store('properties', 'public');
                 $imagePaths[] = $path;
             }
+            
+            $property->images = json_encode($imagePaths);
         }
 
-        $property->images = json_encode($imagePaths);
         
         $property->update($validated);
 
+        
+        $property->save();
+
         return redirect()->route('properties.index')->with('success', 'Property updated successfully!');
     }
+
 
     public function destroy(Property $property)
     {
         $property->delete();
 
         return redirect()->route('properties.index')->with('success', 'Property deleted successfully!');
+    }
+
+    public function personal()
+    {
+        $user = Auth::user();
+        $properties = Property::where('user_id', $user->id)->get();
+
+        return view('properties.personal', compact('properties'));
     }
 }
