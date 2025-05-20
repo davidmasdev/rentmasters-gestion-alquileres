@@ -28,7 +28,7 @@
 
                 <div class="mb-4">
                     <h3 class="text-lg font-semibold">Price:</h3>
-                    <p class="text-gray-700">${{ number_format($property->price, 2) }}</p>
+                    <p class="text-gray-700">{{ number_format($property->price, 2) }} €</p>
                 </div>
 
                 <div class="mb-4">
@@ -57,7 +57,7 @@
                 </div>
             </div>
 
-            <!-- Detalles del propietario (Derecha) -->
+            <!-- Detalles del propietario (Centro) -->
             <div class="bg-white shadow-md rounded-lg p-6 mt-6 lg:mt-0">
                 <h2 class="text-2xl font-bold mb-4">Host Information</h2>
 
@@ -85,6 +85,20 @@
                     <h3 class="text-lg font-semibold">Country:</h3>
                     <p class="text-gray-700 text-lg font-bold">{{ $property->owner->country }}</p>
                 </div>
+            </div>
+
+            <!-- Botón de reserva (Derecha) -->
+            <div class="bg-white shadow-md rounded-lg p-6 mt-6 lg:mt-0 flex flex-col items-center justify-center space-y-4">
+                <p class="text-2xl font-semibold text-gray-700 ">MAKE YOUR RESERVATION HERE</p>
+                <div class="flex justify-center">
+                    <svg class="w-6 h-6 text-black-600 animate-bounce mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </div>
+                <a href="{{ route('reservations.create', $property->id) }}"
+                class="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition duration-200">
+                    Book Now
+                </a>
             </div>
         </div>
 
