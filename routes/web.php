@@ -12,54 +12,47 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AuthController;
 
-
+// Rutas públicas (sin middleware)
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/', [HomeController::class, 'search'])->name('home.search');
-// Route::get('/', [HomeController::class, 'search']);
-
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
-
+Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
+Route::post('/login', [LoginController::class, 'login']);
 Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry.form');
 Route::post('/registry', [RegistryController::class, 'store'])->name('registry.store');
 Route::get('/registry/success', [RegistryController::class, 'success'])->name('registry.success');
 
-// Rutado para el perfil
-Route::middleware('auth')->group(function () {
+// Permitir ver una propiedad individual sin autenticación SOLO si es un número
+Route::get('/properties/{property}', [PropertyController::class, 'show'])
+    ->where('property', '[0-9]+')
+    ->name('properties.show');
+
+// Todas las demás rutas protegidas por CheckAuthentication
+Route::middleware([\App\Http\Middleware\CheckAuthentication::class])->group(function () {
+
+    // Rutado para el perfil{
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
+
+    // Rutas para usuarios
+    Route::resource('users', UserController::class);
+
+    // Rutas para propiedades (except 'show')
+    Route::resource('properties', PropertyController::class)->except(['show']);
+
+    // Rutas para alquileres
+    Route::resource('rents', RentController::class);
+
+    // Rutas para el listado y borrado de roles
+    Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
+    Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.destroy');
+
+    // Rutas para reseñas
+    Route::resource('reviews', ReviewController::class);
+
+    // Logout
+    Route::get('logout', [LoginController::class, 'logout'])->name('logout');
+
+    Route::get('/mis-reservas', [RentController::class, 'misReservas'])->name('mis.reservas');
+    Route::get('/my-properties', [PropertyController::class, 'personal'])->name('properties.personal')->middleware('auth');
 });
-
-
-// Rutas para usuarios
-Route::resource('users', UserController::class);
-
-// Rutas para propiedades
-Route::resource('properties', PropertyController::class);
-// Route::get('/properties/{id}', [PropertyController::class, 'show'])->name('properties.show');
-// Route::get('/properties', [PropertyController::class, 'search']);
-
-// Rutas para alquileres
-Route::resource('rents', RentController::class);
-
-// Rutas para el listado y borrado de roles
-Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
-Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.destroy');
-
-// Rutas para reseñas
-Route::resource('reviews', ReviewController::class);
-
-// Rutas para autenticación
-Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
-Route::post('/login', [LoginController::class, 'login']);
-
-//Route::get('logout', '\App\Http\Controllers\LoginController@logout');
-Route::get('logout', [LoginController::class, 'logout'])->name('logout');
-
-
-Route::get('/mis-reservas', [RentController::class, 'misReservas'])->name('mis.reservas');
-Route::get('/my-properties', [PropertyController::class, 'personal'])->name('properties.personal')->middleware('auth');
