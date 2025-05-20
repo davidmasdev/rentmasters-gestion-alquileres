@@ -15,7 +15,19 @@ class PropertyTableSeeder extends Seeder
         $types = ['Apartment', 'House', 'Villa', 'Penthouse', 'Chalet'];
         $cities = ['Madrid', 'Barcelona', 'Valencia', 'Seville', 'Bilbao', 'Malaga'];
 
+        $defaultImages = [
+            'properties/valla.jpg',
+            'properties/moto.jpg',
+            'properties/coches.jpg'
+        ];
+
         for ($i = 1; $i <= 20; $i++) {
+            $images = [];
+
+            //$numImages = rand(1,3);
+
+            $selectedImages = collect($defaultImages)->shuffle()->take(1)->values()->all();
+
             DB::table('properties')->insert([
                 // Eliminar la inserción manual de 'id'
                 'user_id' => rand(1, 6), // Ajustar rango de IDs de usuario según tu base de datos
@@ -27,6 +39,7 @@ class PropertyTableSeeder extends Seeder
                 'rooms' => rand(1, 5),
                 'bathrooms' => rand(1, 3),
                 'available' => true,
+                'images' => json_encode($selectedImages),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

@@ -17,6 +17,17 @@ Route::get('/', [HomeController::class, 'index']);
 Route::get('/', [HomeController::class, 'search'])->name('home.search');
 Route::get('/login', [LoginController::class, 'showForm'])->name('login.form');
 Route::post('/login', [LoginController::class, 'login']);
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/search', [HomeController::class, 'search'])->name('home.search');
+// Route::get('/', [HomeController::class, 'search']);
+
+
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+
 Route::get('/registry', [RegistryController::class, 'showForm'])->name('registry.form');
 Route::post('/registry', [RegistryController::class, 'store'])->name('registry.store');
 Route::get('/registry/success', [RegistryController::class, 'success'])->name('registry.success');
