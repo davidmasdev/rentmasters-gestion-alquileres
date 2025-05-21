@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Rent;
 use App\Models\Property;
+use Illuminate\Support\Facades\Auth;
 
 class RentController extends Controller
 {
@@ -131,7 +132,7 @@ class RentController extends Controller
     }
     public function misReservas()
     {
-        $user = null;
+        $user = Auth::check();
 
         if (!$user) {
             return redirect()->route('login.form')->with('error', 'Debes iniciar sesión para ver tus reservas.');
