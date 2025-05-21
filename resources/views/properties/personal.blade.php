@@ -14,49 +14,51 @@
     @if($properties->isEmpty())
         <p>Aún no has creado ninguna propiedad.</p>
     @else
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Título</th>
-                    <th>Descripción</th>
-                    <th>Dirección</th>
-                    <th>Precio (€)</th>
-                    <th>Metros (m²)</th>
-                    <th>Habitaciones</th>
-                    <th>Baños</th>
-                    <th>Disponible</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($properties as $property)
-                <tr>
-                    <td>{{ $property->title }}</td>
-                    <td>{{ $property->description }}</td>
-                    <td>{{ $property->address }}</td>
-                    <td>€{{ number_format($property->price, 2) }}</td>
-                    <td>{{ number_format($property->meters, 1) }}</td>
-                    <td>{{ $property->rooms }}</td>
-                    <td>{{ $property->bathrooms }}</td>
-                    <td>{{ $property->available ? 'Yes' : 'No' }}</td>
-                    <td>
-                        <a href="{{ route('properties.show', $property) }}" class="btn btn-primary btn-sm">Ver</a>
-                        <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">Editar</a>
-                        <form action="{{ route('properties.destroy', $property) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Eliminar</button>
-                        </form>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="overflow-x-auto w-full">
+            <table class="table table-striped min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th>Título</th>
+                        <th class="hidden md:table-cell">Descripción</th>
+                        <th>Dirección</th>
+                        <th>Precio (€)</th>
+                        <th class="hidden sm:table-cell">Metros (m²)</th>
+                        <th class="hidden sm:table-cell">Habitaciones</th>
+                        <th class="hidden sm:table-cell">Baños</th>
+                        <th>Disponible</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($properties as $property)
+                    <tr>
+                        <td>{{ $property->title }}</td>
+                        <td class="hidden md:table-cell">{{ $property->description }}</td>
+                        <td>{{ $property->address }}</td>
+                        <td>€{{ number_format($property->price, 2) }}</td>
+                        <td class="hidden sm:table-cell">{{ number_format($property->meters, 1) }}</td>
+                        <td class="hidden sm:table-cell">{{ $property->rooms }}</td>
+                        <td class="hidden sm:table-cell">{{ $property->bathrooms }}</td>
+                        <td>{{ $property->available ? 'Yes' : 'No' }}</td>
+                        <td>
+                            <a href="{{ route('properties.show', $property) }}" class="btn btn-primary btn-sm mb-1">Ver</a>
+                            <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm mb-1">Editar</a>
+                            <form action="{{ route('properties.destroy', $property) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
 
         {{-- Pagination (if using paginate() in controller) --}}
         <div class="mt-6">
             @if ($properties instanceof \Illuminate\Pagination\LengthAwarePaginator && $properties->hasPages())
-                <nav role="navigation" aria-label="Pagination Navigation" class="flex justify-between">
+                <nav role="navigation" aria-label="Pagination Navigation" class="flex flex-col gap-2 sm:flex-row sm:justify-between">
                     <div>
                         @if ($properties->onFirstPage())
                             <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default rounded-md">
@@ -69,7 +71,7 @@
                         @endif
                     </div>
 
-                    <div class="hidden md:flex sm:flex-1 sm:items-center sm:justify-center">
+                    <div class="flex justify-center">
                         <div>
                             <span class="relative z-0 inline-flex shadow-sm rounded-md">
                                 {{-- Pagination Elements --}}

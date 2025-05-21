@@ -38,7 +38,7 @@
                 @error('guests') <div class="text-red-500 text-sm mt-1">{{ $message }}</div> @enderror
             </div>
 
-            <input type="hidden" name="days" id="days">
+        <input type="hidden" name="days" id="days">
 
             <div class="mb-6">
                 <label for="price_preview" class="block text-sm font-medium text-gray-700 mb-1">Total price</label>
@@ -57,7 +57,6 @@
         </form>
     </div>
 </div>
-
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const entryDate = document.getElementById('entryDate');

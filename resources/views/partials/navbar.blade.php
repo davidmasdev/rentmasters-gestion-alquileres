@@ -15,14 +15,14 @@
                 <a class="nav-link" href="/rents">Alquileres</a>
                 <a class="nav-link" href="/roles">Roles</a>
                 <a class="nav-link" href="/reviews">Reseñas</a>
+                <a class="nav-link" href="/mis-reservas">Mis Reservas</a>
 
             @elseif(in_array(2, json_decode(auth()->user()->roles ?? '[]'))) {{-- Propietario --}}
                 <a class="nav-link" href="/properties/create">Publicar Propiedad</a>
                 <a class="nav-link" href="/my-properties">Mis Propiedades</a>
-
+                <a class="nav-link" href="/mis-reservas">Mis Reservas</a>
             @else {{-- Usuario general --}}
-                {{-- <a class="nav-link" href="/rents">Mis Alquileres</a> --}}
-                {{-- <a class="nav-link" href="/reviews">Mis Reseñas</a> --}}
+                <a class="nav-link" href="/mis-reservas">Mis Reservas</a>
             @endif
 
             {{-- Cerrar sesión --}}
