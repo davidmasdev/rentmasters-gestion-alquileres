@@ -44,8 +44,8 @@ Route::get('/properties/{property}', [PropertyController::class, 'show'])
 Route::middleware([\App\Http\Middleware\CheckAuthentication::class])->group(function () {
 
     // Te lleva para hacer la reserva de la propiedad escogida
-    Route::get('/reservations/create/{propertyId}', [ReservationController::class, 'create'])->name('reservations.create'); 
-    Route::post('/reservations/store', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::get('/reservations/create/{property}', [App\Http\Controllers\ReservationController::class, 'create'])->name('reservations.create');
+    Route::post('/reservations', [App\Http\Controllers\ReservationController::class, 'store'])->name('reservations.store');
 
     // Rutado para el perfil{
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
