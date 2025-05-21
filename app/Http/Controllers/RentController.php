@@ -132,7 +132,7 @@ class RentController extends Controller
     }
     public function misReservas()
     {
-        $user = Auth::check();
+        $user = Auth::user();
 
         if (!$user) {
             return redirect()->route('login.form')->with('error', 'Debes iniciar sesión para ver tus reservas.');
