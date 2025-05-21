@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class PropertyTableSeeder extends Seeder
 {
@@ -14,19 +16,33 @@ class PropertyTableSeeder extends Seeder
 
         $types = ['Apartment', 'House', 'Villa', 'Penthouse', 'Chalet'];
         $cities = ['Madrid', 'Barcelona', 'Valencia', 'Seville', 'Bilbao', 'Malaga'];
+        
+        // Ruta local desde donde se copian las imágenes
+        $localImagePath = database_path('images/properties');
 
+        // Nombres base de las imágenes
         $defaultImages = [
-            'properties/valla.jpg',
-            'properties/moto.jpg',
-            'properties/coches.jpg'
+            'valla.jpg',
+            'moto.jpg',
+            'coches.jpg'
         ];
 
+        // Asegurarse de que existe el directorio en storage/app/public/properties
+        Storage::disk('public')->makeDirectory('properties');
+
         for ($i = 1; $i <= 20; $i++) {
-            $images = [];
 
-            //$numImages = rand(1,3);
+            $selected = collect($defaultImages)->shuffle()->first();
 
-            $selectedImages = collect($defaultImages)->shuffle()->take(1)->values()->all();
+            // Ruta origen y destino
+            $source = $localImagePath . '/' . $selected;
+            $destinationFilename = Str::uuid() . '_' . $selected; // nombre único para evitar colisiones
+            $destination = 'properties/' . $destinationFilename;
+
+            // Copiar la imagen al disco 'public'
+            if (file_exists($source)) {
+                Storage::disk('public')->put($destination, file_get_contents($source));
+            }
 
             DB::table('properties')->insert([
                 // Eliminar la inserción manual de 'id'
@@ -39,7 +55,7 @@ class PropertyTableSeeder extends Seeder
                 'rooms' => rand(1, 5),
                 'bathrooms' => rand(1, 3),
                 'available' => true,
-                'images' => json_encode($selectedImages),
+                'images' => json_encode([$destinationFilename]),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
