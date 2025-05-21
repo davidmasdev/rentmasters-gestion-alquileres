@@ -71,6 +71,7 @@
 
 
         <button type="submit" class="btn btn-success">Save</button>
+        <button type="button" class="btn btn-secondary w-100 mt-2 mb-4" onclick="history.back()">Cancelar</button>
     </form>
 </div>
 @endsection
