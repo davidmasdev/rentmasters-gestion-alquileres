@@ -94,14 +94,17 @@
             <div class="row">
                 @foreach($properties as $property)
                     @php
-                        $images = $property->images;
-                        $firstImage = is_array($images) && count($images) > 0 ? $images[0] : null;
+                        $imageUrl = asset('images/placeholder.png'); // default placeholder
+                        if (is_array($property->images) && count($property->images) && $property->images[0]) {
+                            $imageUrl = asset('storage/properties/' . $property->images[0]);
+                        }
                     @endphp
 
                     <div class="col-md-4 mb-4">
                         <a href="{{ url('properties', $property->id) }}" class="text-decoration-none text-dark">
                             <div class="card mb-4 shadow-sm h-100">
-                                <img src="{{ $firstImage ? asset('storage/' . $firstImage) : asset('placeholder.png') }}" 
+                                <img 
+                                    src="{{ $imageUrl }}" 
                                     class="card-img-top" 
                                     alt="Imagen de {{ $property->title }}">
                                 <div class="card-body">
