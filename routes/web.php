@@ -11,6 +11,7 @@ use App\Http\Controllers\RegistryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ReservationController;
 
 // Rutas públicas (sin middleware)
 Route::get('/', [HomeController::class, 'index']);
@@ -36,6 +37,11 @@ Route::get('/registry/success', [RegistryController::class, 'success'])->name('r
 Route::get('/properties/{property}', [PropertyController::class, 'show'])
     ->where('property', '[0-9]+')
     ->name('properties.show');
+
+// Te lleva para hacer la reserva de la propiedad escogida
+Route::get('/reservations/create/{propertyId}', [ReservationController::class, 'create'])->name('reservations.create');
+Route::post('/reservations/store', [ReservationController::class, 'store'])->name('reservations.store');
+
 
 // Todas las demás rutas protegidas por CheckAuthentication
 Route::middleware([\App\Http\Middleware\CheckAuthentication::class])->group(function () {
