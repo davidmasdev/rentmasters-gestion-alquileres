@@ -2,13 +2,13 @@
 
 @section('content')
 <div class="container mx-auto p-6">
-    <h1 class="text-3xl font-bold mb-6">Make a Reservation</h1>
+    <h1 class="text-3xl font-bold mb-6">Hacer una reserva</h1>
     
     <div class="bg-white shadow-md rounded-lg p-6">
         <div class="mb-4">
             <h2 class="text-2xl font-bold mb-2">{{ $property->title }}</h2>
             <p class="text-gray-700 mb-2">{{ $property->address }}</p>
-            <p class="text-gray-700 font-semibold">Price: €{{ number_format($property->price, 2) }} per person/day</p>
+            <p class="text-gray-700 font-semibold">Precio: €{{ number_format($property->price, 2) }} por persona/día</p>
         </div>
 
         <form action="{{ route('reservations.store') }}" method="POST" id="reservationForm">
@@ -17,14 +17,14 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
-                    <label for="entryDate" class="block text-sm font-medium text-gray-700 mb-1">Entry date</label>
+                    <label for="entryDate" class="block text-sm font-medium text-gray-700 mb-1">Fecha de entrada</label>
                     <input type="date" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50 @error('entryDate') border-red-500 @enderror"
                         name="entryDate" id="entryDate" required>
                     @error('entryDate') <div class="text-red-500 text-sm mt-1">{{ $message }}</div> @enderror
                 </div>
 
                 <div>
-                    <label for="exitDate" class="block text-sm font-medium text-gray-700 mb-1">Exit date</label>
+                    <label for="exitDate" class="block text-sm font-medium text-gray-700 mb-1">Fecha de salida</label>
                     <input type="date" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50 @error('exitDate') border-red-500 @enderror"
                         name="exitDate" id="exitDate" required>
                     @error('exitDate') <div class="text-red-500 text-sm mt-1">{{ $message }}</div> @enderror
@@ -32,7 +32,7 @@
             </div>
 
             <div class="mb-6">
-                <label for="guests" class="block text-sm font-medium text-gray-700 mb-1">Number of guests</label>
+                <label for="guests" class="block text-sm font-medium text-gray-700 mb-1">Número de huéspedes</label>
                 <input type="number" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50 @error('guests') border-red-500 @enderror"
                     name="guests" id="guests" min="1" required>
                 @error('guests') <div class="text-red-500 text-sm mt-1">{{ $message }}</div> @enderror
@@ -41,17 +41,17 @@
         <input type="hidden" name="days" id="days">
 
             <div class="mb-6">
-                <label for="price_preview" class="block text-sm font-medium text-gray-700 mb-1">Total price</label>
+                <label for="price_preview" class="block text-sm font-medium text-gray-700 mb-1">Precio total</label>
                 <input type="text" class="w-full rounded-md border-gray-300 bg-gray-100 shadow-sm" id="price_preview" readonly>
                 <input type="hidden" name="total_price" id="total_price">
             </div>
 
             <div class="flex justify-between">
                 <a href="{{ url()->previous() }}" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition duration-200">
-                    Back
+                    Volver
                 </a>
                 <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition duration-200">
-                    Confirm Reservation
+                    Confirmar reserva
                 </button>
             </div>
         </form>
