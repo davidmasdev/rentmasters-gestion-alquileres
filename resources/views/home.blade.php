@@ -94,7 +94,7 @@
             <div class="row">
                 @foreach($properties as $property)
                     @php
-                        $imageUrl = asset('images/placeholder.png'); // default placeholder
+                        $imageUrl = asset('placeholder.png'); // default placeholder
                         if (is_array($property->images) && count($property->images) && $property->images[0]) {
                             $imageUrl = asset('storage/properties/' . $property->images[0]);
                         }
