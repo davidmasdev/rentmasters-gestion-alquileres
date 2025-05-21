@@ -39,9 +39,8 @@ Route::get('/properties/{property}', [PropertyController::class, 'show'])
     ->name('properties.show');
 
 // Te lleva para hacer la reserva de la propiedad escogida
-Route::get('/reservations/create/{propertyId}', [ReservationController::class, 'create'])->name('reservations.create');
-Route::post('/reservations/store', [ReservationController::class, 'store'])->name('reservations.store');
-
+Route::get('/reservations/create/{property}', [App\Http\Controllers\ReservationController::class, 'create'])->name('reservations.create');
+Route::post('/reservations', [App\Http\Controllers\ReservationController::class, 'store'])->name('reservations.store');
 
 // Todas las demás rutas protegidas por CheckAuthentication
 Route::middleware([\App\Http\Middleware\CheckAuthentication::class])->group(function () {
