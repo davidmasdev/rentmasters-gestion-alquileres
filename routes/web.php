@@ -46,32 +46,46 @@ Route::middleware([\App\Http\Middleware\CheckAuthentication::class])->group(func
     // Te lleva para hacer la reserva de la propiedad escogida
     Route::get('/reservations/create/{propertyId}', [ReservationController::class, 'create'])->name('reservations.create'); 
     Route::post('/reservations/store', [ReservationController::class, 'store'])->name('reservations.store');
-    
 
     // Rutado para el perfil{
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
 
-    // Rutas para usuarios
-    Route::resource('users', UserController::class);
-
-    // Rutas para propiedades (except 'show')
-    Route::resource('properties', PropertyController::class)->except(['show']);
-
-    // Rutas para alquileres
-    Route::resource('rents', RentController::class);
-
-    // Rutas para el listado y borrado de roles
-    Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
-    Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.destroy');
-
-    // Rutas para reseñas
-    Route::resource('reviews', ReviewController::class);
-
     // Logout
     Route::get('logout', [LoginController::class, 'logout'])->name('logout');
 
     Route::get('/mis-reservas', [RentController::class, 'misReservas'])->name('mis.reservas');
-    Route::get('/my-properties', [PropertyController::class, 'personal'])->name('properties.personal')->middleware('auth');
+    // Route::get('/my-properties', [PropertyController::class, 'personal'])->name('properties.personal')->middleware('auth');
+
+    // Usar CheckRole directamente con la clase y pasar el parámetro como segundo argumento
+    Route::middleware([\App\Http\Middleware\CheckRole::class . ':1'])->group(function () {
+        // Rutas solo para rol 1
+        Route::resource('users', UserController::class);
+        Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
+        Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.destroy');
+
+        // Rutas para usuarios
+        Route::resource('users', UserController::class);
+
+        // Rutas para alquileres
+        Route::resource('rents', RentController::class);
+    
+        // Rutas para propiedades (except 'show')
+        Route::resource('properties', PropertyController::class)->except(['show']);
+
+        // Rutas para el listado y borrado de roles
+        Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
+        Route::delete('/roles/{id}', [RoleController::class, 'destroy'])->name('roles.destroy');
+
+        // Rutas para reseñas
+        Route::resource('reviews', ReviewController::class);
+    });
+
+    Route::middleware([\App\Http\Middleware\CheckRole::class . ':1, 2'])->group(function () {
+        // Rutas solo para rol 2
+        Route::get('/properties/create', [PropertyController::class, 'create'])->name('properties.create');
+        Route::get('/my-properties', [PropertyController::class, 'personal'])->name('properties.personal');
+    });
 });
+
