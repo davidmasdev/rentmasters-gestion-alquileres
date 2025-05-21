@@ -15,8 +15,8 @@ class RoleTableSeeder extends Seeder
         // Add entries to this table
         DB::table('roles')->insert([
             ['id' => 1, 'name' => 'Admin'],
-            ['id' => 2, 'name' => 'Owner'],
-            ['id' => 3, 'name' => 'Client'],
+            ['id' => 2, 'name' => 'Propietario'],
+            ['id' => 3, 'name' => 'Cliente'],
         ]);
     }
 }

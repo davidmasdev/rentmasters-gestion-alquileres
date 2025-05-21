@@ -63,7 +63,7 @@ class PropertyController extends Controller {
         
         Property::create($request->all());
 
-        return redirect()->route('properties.personal')->with('success', 'Property created successfully!');
+        return redirect()->route('properties.personal')->with('success', '¡Propiedad creada con éxito!');
     }
 
     public function show($id)
@@ -110,7 +110,7 @@ class PropertyController extends Controller {
         
         $property->save();
 
-        return redirect()->route('properties.index')->with('success', 'Property updated successfully!');
+        return redirect()->route('properties.index')->with('success', '¡Propiedad actualizada con éxito!');
     }
 
 
@@ -118,7 +118,7 @@ class PropertyController extends Controller {
     {
         $property->delete();
 
-        return redirect()->route('properties.index')->with('success', 'Property deleted successfully!');
+        return redirect()->route('properties.index')->with('success', '¡Propiedad eliminada con éxito!');
     }
 
     public function personal()

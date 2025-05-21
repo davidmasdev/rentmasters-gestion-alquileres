@@ -25,7 +25,7 @@ class Rent extends Model
     /**
      * Relación con Usuario
      */
-    public function usuario()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
@@ -33,7 +33,7 @@ class Rent extends Model
     /**
      * Relación con Propiedad
      */
-    public function propiedad()
+    public function property()
     {
         return $this->belongsTo(Property::class);
     }

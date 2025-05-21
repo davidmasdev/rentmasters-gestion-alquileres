@@ -2,12 +2,10 @@
 
 @section('content')
     <div class="container mx-auto p-4">
-        <div class="flex justify-between items-center mb-4">
-            <h2 class="text-2xl font-semibold">{{ __('Reviews') }}</h2>
-            <a href="{{ route('reviews.create') }}" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
-                {{ __('Add Review') }}
-            </a>
-        </div>
+            <h1 class="fs-1 mb-3">Reseñas</h1>
+            <div class="col-md-6">
+                <a href="{{ route('users.create') }}" class="btn btn-primary mb-3">Añadir nueva reseña</a>
+            </div>
 
         <div class="flex justify-center">
             <div class="w-full">
@@ -25,7 +23,7 @@
                                     <tr class="bg-gray-100">
                                         <th class="border border-gray-300 px-4 py-2">
                                             <div class="flex items-center">
-                                                Property
+                                                Propiedad
                                                 <a href="{{ route('reviews.index', ['sort' => 'property_title', 'direction' => request('sort') == 'property_title' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'property_title' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
@@ -35,7 +33,7 @@
                                         </th>
                                         <th class="border border-gray-300 px-4 py-2">
                                             <div class="flex items-center">
-                                                User
+                                                Usuario
                                                 <a href="{{ route('reviews.index', ['sort' => 'user_name', 'direction' => request('sort') == 'user_name' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'user_name' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
@@ -45,7 +43,7 @@
                                         </th>
                                         <th class="border border-gray-300 px-4 py-2">
                                             <div class="flex items-center">
-                                                Rating
+                                                Valoración
                                                 <a href="{{ route('reviews.index', ['sort' => 'rating', 'direction' => request('sort') == 'rating' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'rating' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
@@ -55,7 +53,7 @@
                                         </th>
                                         <th class="border border-gray-300 px-4 py-2">
                                             <div class="flex items-center">
-                                                Comment
+                                                Comentario
                                                 <a href="{{ route('reviews.index', ['sort' => 'comment', 'direction' => request('sort') == 'comment' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'comment' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
@@ -65,7 +63,7 @@
                                         </th>
                                         <th class="border border-gray-300 px-4 py-2">
                                             <div class="flex items-center">
-                                                Date
+                                                Fecha
                                                 <a href="{{ route('reviews.index', ['sort' => 'date', 'direction' => request('sort') == 'date' && request('direction') == 'asc' ? 'desc' : 'asc']) }}" class="ml-1">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 {{ request('sort') == 'date' ? (request('direction') == 'asc' ? 'text-blue-600' : 'text-blue-600 transform rotate-180') : 'text-gray-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
@@ -73,7 +71,7 @@
                                                 </a>
                                             </div>
                                         </th>
-                                        <th class="border border-gray-300 px-4 py-2">Actions</th>
+                                        <th class="border border-gray-300 px-4 py-2">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -94,12 +92,12 @@
                                             <td class="border border-gray-300 px-4 py-2">{{ $review->date->format('M d, Y') }}</td>
                                             <td class="border border-gray-300 px-4 py-2">
                                                 <div class="flex space-x-2">
-                                                    <a href="{{ route('reviews.show', $review) }}" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">View</a>
-                                                    <a href="{{ route('reviews.edit', $review) }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Edit</a>
+                                                    <a href="{{ route('reviews.show', $review) }}" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Ver</a>
+                                                    <a href="{{ route('reviews.edit', $review) }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Editar</a>
                                                     <form action="{{ route('reviews.destroy', $review) }}" method="POST" class="inline">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
+                                                        <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600" onclick="return confirm('¿Estás seguro?')">Eliminar</button>
                                                     </form>
                                                 </div>
                                             </td>

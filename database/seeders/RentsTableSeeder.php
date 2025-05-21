@@ -36,7 +36,7 @@ class RentsTableSeeder extends Seeder
                 'days' => $days,
                 'guests' => $guest,
                 'total_price' => $totalPrice,
-                'status' => $startOffset < 0 ? 'Completed' : ($startOffset < 30 ? 'Confirmed' : 'Pending'),
+                'status' => $startOffset < 0 ? 'Completado' : ($startOffset < 30 ? 'Confirmado' : 'Pendiente'),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

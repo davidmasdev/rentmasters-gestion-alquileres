@@ -66,7 +66,7 @@ class RentController extends Controller
             'status' => 'Pending',
         ]);
 
-        return redirect()->route('rents.index')->with('success', 'Rent created successfully.');
+        return redirect()->route('rents.index')->with('success', '¡Reserva creada con éxito!');
     }
 
     /**
@@ -116,7 +116,7 @@ class RentController extends Controller
             'status' => 'Pending',
         ]);
 
-        return redirect()->route('rents.index')->with('success', 'Reserva actualizada correctamente');
+        return redirect()->route('rents.index')->with('success', '¡Reserva actualizada con éxito!');
     }
 
     
@@ -138,7 +138,7 @@ class RentController extends Controller
             return redirect()->route('login.form')->with('error', 'Debes iniciar sesión para ver tus reservas.');
         }
 
-        $reservas = Rent::with('propiedad')
+        $reservas = Rent::with('property')
             ->where('user_id', $user->id)
             ->orderByDesc('entryDate')
             ->get();

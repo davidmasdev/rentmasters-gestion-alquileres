@@ -42,7 +42,7 @@ class ReservationController extends Controller
             })->exists();
 
         if ($exists) {
-            return back()->withErrors(['entryDate' => 'The property is not available in theses dates.'])->withInput();
+            return back()->withErrors(['entryDate' => 'La propiedad no está disponible en estas fechas.'])->withInput();
         }
 
         Rent::create([
@@ -53,7 +53,7 @@ class ReservationController extends Controller
             'total_price' => $request->total_price
         ]);
 
-        return redirect()->route('rents.index')->with('success', 'Rent created successfully.');
+        return redirect()->route('rents.index')->with('success', '¡Reserva creada con éxito!');
     }
 
 }
