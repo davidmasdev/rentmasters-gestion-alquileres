@@ -8,17 +8,17 @@
 
 @section('content')
 <div class="container">
-    <h1>Rents</h1>
-    <a href="{{ route('rents.create') }}" class="btn btn-primary mb-3">New rent</a>
+    <h1 class="fs-1 mb-3">Alquileres</h1>
+    <a href="{{ route('rents.create') }}" class="btn btn-primary mb-3">Añadir nuevo alquiler</a>
 
     <table class="table table-striped">
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Entry Date</th>
-                <th>Exit Date</th>
-                <th>Number of days</th>
-                <th>Actions</th>
+                <th>Fecha de entrada</th>
+                <th>Fecha de salida</th>
+                <th>Número de días</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -29,12 +29,12 @@
                 <td>{{ $rent->exitDate }}</td>
                 <td>{{ number_format($rent->days) }}</td>
                 <td>
-                    <a href="{{ route('rents.show', $rent) }}" class="btn btn-warning btn-sm">Show</a>
-                    <a href="{{ route('rents.edit', $rent) }}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{{ route('rents.show', $rent) }}" class="btn btn-warning btn-sm">Ver</a>
+                    <a href="{{ route('rents.edit', $rent) }}" class="btn btn-warning btn-sm">Editar</a>
                     <form action="{{ route('rents.destroy', $rent) }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro?')">Eliminar</button>
                     </form>
                 </td>
             </tr>

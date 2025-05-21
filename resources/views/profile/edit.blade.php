@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h1>Editar Perfil</h1>
+    <h1 class="fs-5 mb-3">Editar Perfil</h1>
 
     <form method="POST" action="{{ route('profile.update') }}">
         @csrf
@@ -27,8 +27,8 @@
             <input type="text" name="country" class="form-control" value="{{ old('country', $user->country) }}">
         </div>
 
-        <button type="submit" class="btn btn-success">Guardar cambios</button>
-        <a href="{{ route('profile.show') }}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-success w-100 mt-2">Guardar</button>
+        <button type="button" class="btn btn-secondary w-100 mt-2 mb-4" onclick="history.back()">Cancelar</button>
     </form>
 </div>
 @endsection

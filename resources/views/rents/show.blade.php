@@ -2,18 +2,18 @@
 
 @section('content')
 <div class="container">
-    <h1>Rent details</h1>
+    <h1 class="fs-5 mb-3">Detalles del alquiler</h1>
 
     <table class="table table-striped">
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Entry Date</th>
-                <th>Exit Date</th>
-                <th>Number of days</th>
-                <th>Total price</th>
-                <th>Status</th>
-                <th>Actions</th>
+                <th>Fecha de entrada</th>
+                <th>Fecha de salida</th>
+                <th>Número de días</th>
+                <th>Precio total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -25,7 +25,7 @@
                 <td>{{ number_format($rent->total_price, 2) }}€</td>
                 <td>{{ $rent->status }}</td>
                 <td>
-                    <a href="{{ route('rents.index') }}" class="btn btn-warning btn-sm">Return</a>
+                    <a href="{{ route('rents.index') }}" class="btn btn-warning btn-sm">Volver</a>
                 </td>
             </tr>
         </tbody>

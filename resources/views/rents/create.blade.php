@@ -2,14 +2,14 @@
 
     @section('content')
     <div class="container">
-        <h1>Add New Rent</h1>
+        <h1 class="fs-5 mb-3">Añadir nuevo alquiler</h1>
         <form action="{{ route('rents.store') }}" method="POST" id="rentForm">
             @csrf
 
             <div class="mb-3">
-                <label for="property_id" class="form-label">Property</label>
+                <label for="property_id" class="form-label">Propiedad</label>
                 <select class="form-select @error('property_id') is-invalid @enderror" name="property_id" id="property_id" required>
-                    <option value="">Choose a property</option>
+                    <option value="">Elige una propiedad</option>
                     @foreach($availableProperties as $property)
                         <option value="{{ $property->id }}" data-price="{{ $property->price ?? 0 }}">
                             {{ $property->title ?? 'Unnamed property' }} - €{{ number_format($property->price ?? 0, 2) }}
@@ -20,21 +20,21 @@
             </div>
 
             <div class="mb-3">
-                <label for="entryDate" class="form-label">Entry date</label>
+                <label for="entryDate" class="form-label">Fecha de entrada</label>
                 <input type="date" class="form-control @error('entryDate') is-invalid @enderror"
                     name="entryDate" id="entryDate" required>
                 @error('entryDate') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
 
             <div class="mb-3">
-                <label for="exitDate" class="form-label">Exit date</label>
+                <label for="exitDate" class="form-label">Fecha de salida</label>
                 <input type="date" class="form-control @error('exitDate') is-invalid @enderror"
                     name="exitDate" id="exitDate" required>
                 @error('exitDate') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
 
             <div class="mb-3">
-                <label for="guests" class="form-label">Number of guests</label>
+                <label for="guests" class="form-label">Número de huéspedes</label>
                 <input type="number" class="form-control @error('guests') is-invalid @enderror"
                     name="guests" id="guests" min="1" required>
                 @error('guests') <div class="invalid-feedback">{{ $message }}</div> @enderror
@@ -43,12 +43,13 @@
             <input type="hidden" name="days" id="days">
 
             <div class="mb-3">
-                <label for="price_preview" class="form-label">Total price</label>
+                <label for="price_preview" class="form-label">Precio total</label>
                 <input type="text" class="form-control" id="price_preview" readonly>
                 <input type="hidden" name="total_price" id="total_price">
             </div>
 
-            <button type="submit" class="btn btn-success">Save</button>
+            <button type="submit" class="btn btn-success w-100 mt-2">Guardar</button>
+            <button type="button" class="btn btn-secondary w-100 mt-2 mb-4" onclick="history.back()">Cancelar</button>
         </form>
     </div>
 

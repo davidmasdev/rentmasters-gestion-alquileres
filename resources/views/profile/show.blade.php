@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h1>Mi Perfil</h1>
+    <h1 class="fs-1 mb-3">Mi Perfil</h1>
 
     <ul>
         <li><strong>Nombre:</strong> {{ $user->name }}</li>

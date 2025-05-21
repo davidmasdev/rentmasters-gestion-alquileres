@@ -20,7 +20,7 @@ class UserTableSeeder extends Seeder
             'NIF' => '12345678A',
             'phone' => '+34 600123456',
             'address' => 'Calle Mayor, 10, Madrid',
-            'country' => 'Spain',
+            'country' => 'España',
             'password' => Hash::make('AdminSecure123!'),
             'roles' => json_encode([1, 2]), // Admin and Owner roles
         ]);
@@ -49,15 +49,15 @@ class UserTableSeeder extends Seeder
 
         $clients = [
             ['João Pereira', 'joao.pereira@example.pt', '90123456G', '+351 920123456', 'Rua Augusta, 50, Lisboa', 'Portugal'],
-            ['Elena Ruiz', 'elena.ruiz@example.com', '01234567H', '+34 660123457', 'Calle Larios, 8, Málaga', 'Spain'],
+            ['Elena Ruiz', 'elena.ruiz@example.com', '01234567H', '+34 660123457', 'Calle Larios, 8, Málaga', 'España'],
             ['Miguel Costa', 'miguel.costa@example.pt', '12345678I', '+351 930234567', 'Avenida da Liberdade, 12, Oporto', 'Portugal'],
-            ['Lucía Vega', 'lucia.vega@example.com', '23456789J', '+34 670234568', 'Calle Alfonso X, 45, Murcia', 'Spain'],
-            ['Santiago Díaz', 'santiago.diaz@example.com', '34567890K', '+34 680345678', 'Paseo Colón, 33, San Sebastián', 'Spain'],
+            ['Lucía Vega', 'lucia.vega@example.com', '23456789J', '+34 670234568', 'Calle Alfonso X, 45, Murcia', 'España'],
+            ['Santiago Díaz', 'santiago.diaz@example.com', '34567890K', '+34 680345678', 'Paseo Colón, 33, San Sebastián', 'España'],
             ['Patricia Nunes', 'patricia.nunes@example.pt', '45678901L', '+351 940456789', 'Rua de Santa Catarina, 20, Braga', 'Portugal'],
-            ['Hugo Romero', 'hugo.romero@example.com', '56789012M', '+34 690567890', 'Avenida Constitución, 9, Alicante', 'Spain'],
+            ['Hugo Romero', 'hugo.romero@example.com', '56789012M', '+34 690567890', 'Avenida Constitución, 9, Alicante', 'España'],
             ['Clara Mendes', 'clara.mendes@example.pt', '67890123N', '+351 950678901', 'Rua das Flores, 14, Coimbra', 'Portugal'],
-            ['Fernando Alonso', 'fernando.alonso@example.com', '78901234O', '+34 600789012', 'Calle Princesa, 28, Zaragoza', 'Spain'],
-            ['Sofía Herrera', 'sofia.herrera@example.com', '89012345P', '+34 610890123', 'Calle Velázquez, 13, Granada', 'Spain'],
+            ['Fernando Alonso', 'fernando.alonso@example.com', '78901234O', '+34 600789012', 'Calle Princesa, 28, Zaragoza', 'España'],
+            ['Sofía Herrera', 'sofia.herrera@example.com', '89012345P', '+34 610890123', 'Calle Velázquez, 13, Granada', 'España'],
         ];
 
         // Insert clients

@@ -79,7 +79,7 @@ class UserController extends Controller
     $user->save();
 
     return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
-    ->with('success', 'User created successfully!');
+    ->with('success', '!Usuario creado con éxito!');
 }
 
 
@@ -139,7 +139,7 @@ class UserController extends Controller
     $user->save();
 
     return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
-    ->with('success', 'User updated successfully!');
+    ->with('success', '!Usuario actualizado con éxito!');
 }
 
 
@@ -151,7 +151,7 @@ class UserController extends Controller
     $user = \App\Models\User::findOrFail($id);
     $user->delete();
 
-    return redirect()->route('users.index')->with('success', 'User deleted successfully!');
+    return redirect()->route('users.index')->with('success', '!Usuario eliminado con éxito!');
 }
 
 }

@@ -81,7 +81,7 @@ class ReviewController extends Controller
         ]);
 
         return redirect()->route('reviews.index')
-            ->with('success', 'Review created successfully.');
+            ->with('success', '!Reseña creada con éxito!');
     }
 
     /**
@@ -128,7 +128,7 @@ class ReviewController extends Controller
         ]);
 
         return redirect()->route('reviews.index')
-            ->with('success', 'Review updated successfully.');
+            ->with('success', '!Reseña actualizada con éxito!');
     }
 
     /**
@@ -142,6 +142,6 @@ class ReviewController extends Controller
         $review->delete();
 
         return redirect()->route('reviews.index')
-            ->with('success', 'Review deleted successfully.');
+            ->with('success', '!Reseña eliminada con éxito!');
     }
 }

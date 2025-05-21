@@ -17,7 +17,7 @@ class CheckRole
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
         $user = Auth::user();
-        $userRoles = json_decode($user->roles ?? '[]');
+        $userRoles = $user->roles ?? '[]';
 
         foreach ($roles as $role) {
             if (in_array($role, $userRoles)) {

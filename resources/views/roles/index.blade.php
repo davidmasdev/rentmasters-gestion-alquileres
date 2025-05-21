@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="container">
-        <h1>Lista de Roles</h1>
+        <h1 class="fs-1 mb-3">Lista de roles</h1>
 
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>

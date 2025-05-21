@@ -3,20 +3,20 @@
 @section('content')
     <div class="container mx-auto p-6">
         <div class="max-w-2xl mx-auto bg-white shadow-md rounded-lg p-6">
-            <h2 class="text-2xl font-bold mb-4">Review Details</h2>
+            <h2 class="text-2xl font-bold mb-4">Detalles</h2>
 
             <div class="mb-4">
-                <h3 class="text-lg font-semibold">Property:</h3>
+                <h3 class="text-lg font-semibold">Propiedad:</h3>
                 <p class="text-gray-700">{{ $review->property->title ?? 'Unknown Property' }}</p>
             </div>
 
             <div class="mb-4">
-                <h3 class="text-lg font-semibold">User:</h3>
+                <h3 class="text-lg font-semibold">Usuario:</h3>
                 <p class="text-gray-700">{{ $review->user->name }}</p>
             </div>
 
             <div class="mb-4">
-                <h3 class="text-lg font-semibold">Rating:</h3>
+                <h3 class="text-lg font-semibold">Valoración:</h3>
                 <div class="flex">
                     @for ($i = 1; $i <= 5; $i++)
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ $i <= $review->rating ? 'text-yellow-500' : 'text-gray-300' }}" viewBox="0 0 20 20" fill="currentColor">
@@ -27,18 +27,18 @@
             </div>
 
             <div class="mb-4">
-                <h3 class="text-lg font-semibold">Review:</h3>
+                <h3 class="text-lg font-semibold">Reseña:</h3>
                 <p class="text-gray-700">{{ $review->comment }}</p>
             </div>
 
             <div class="flex justify-end gap-2">
-                <a href="{{ route('reviews.edit', $review) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Edit</a>
+                <a href="{{ route('reviews.edit', $review) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Editar</a>
                 <form action="{{ route('reviews.destroy', $review) }}" method="POST" class="inline">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
+                    <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600" onclick="return confirm('¿Estás seguro?')">Eliminar</button>
                 </form>
-                <a href="{{ route('reviews.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">Back</a>
+                <a href="{{ route('reviews.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">Volver</a>
             </div>
         </div>
     </div>
