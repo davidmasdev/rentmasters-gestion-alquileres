@@ -25,13 +25,15 @@ class ProfileController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20',
+            'phone' => 'nullable|regex:/^\+?\d{1,3} ?\d{6,12}$/',
             'address' => 'nullable|string|max:255',
             'country' => 'nullable|string|max:100',
+        ], [
+            'phone.regex' => 'El número de teléfono debe tener un formato válido (ej. +34 612345678).'
         ]);
         
 
-        $user->update($request->only('phone', 'address', 'country'));
+        $user->update($request->only('name','phone', 'address', 'country'));
 
         return redirect()->route('profile.show')->with('success', 'Perfil actualizado correctamente.');
     }

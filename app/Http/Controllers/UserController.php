@@ -63,7 +63,7 @@ class UserController extends Controller
         'address' => 'required|string|max:255',
         'country' => 'required|string|max:255',
         'password' => 'required|string|min:8',
-        'roles' => 'required|array',
+        'role' => 'required|array',
     ]);
     
 
@@ -75,7 +75,7 @@ class UserController extends Controller
     $user->address = $validated['address'];
     $user->country = $validated['country'];
     $user->password = Hash::make($validated['password']);
-    $user->roles = json_encode($validated['roles']);
+    $user->role = json_encode($validated['role']);
     $user->save();
 
     return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
@@ -118,7 +118,7 @@ class UserController extends Controller
         'address' => 'required|string|max:255',
         'country' => 'required|string|max:255',
         'password' => 'nullable|string|min:8',
-        'roles' => 'required|array',
+        'role' => 'required|array',
     ]);
     
 
@@ -135,7 +135,7 @@ class UserController extends Controller
         $user->password = Hash::make($validated['password']);
     }
 
-    $user->roles = json_encode($validated['roles']);
+    $user->role = json_encode($validated['role']);
     $user->save();
 
     return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])

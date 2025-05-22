@@ -48,8 +48,8 @@
                 <td>{{ $user->country }}</td>
                 <td>••••••••</td> <!-- No mostramos la contraseña -->
                 <td>
-                    @foreach ($user->roles as $role)
-                        <span class="badge bg-secondary">Role {{ $role }}</span>
+                    @foreach (json_decode($user->role) as $rol)
+                        <span class="badge bg-secondary">Role {{ $rol }}</span>
                     @endforeach
                 </td>
                 <td>

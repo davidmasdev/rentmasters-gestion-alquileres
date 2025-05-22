@@ -19,33 +19,28 @@ class RegistryController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'NIF' => 'required|string|max:10|unique:users,NIF',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
             'address' => 'required|string|max:255',
             'country' => 'required|string|max:255',
             'password' => 'required|string|min:8|confirmed',
-            'roles' => 'required|array',
+            'role' => 'required|array',
+            'role.*' => 'in:2,3', // 2 = Owner, 3 = Client
         ]);
-        // Filtro de roles seguros: solo 2 (Owner) o 3 (Client)
-        $allowedRoles = ['2', '3'];
-        $inputRoles = array_intersect($validated['roles'], $allowedRoles);
-
-        // Si han elegido Owner (2), añadimos Client (3) si no está
-        if (in_array('2', $inputRoles) && !in_array('3', $inputRoles)) {
-            $inputRoles[] = '3';
-        }
-        $user = new User();
-        $user->name = $validated['name'];
-        $user->email = $validated['email'];
-        $user->NIF = $validated['NIF'];
-        $user->phone = $validated['phone'];
-        $user->address = $validated['address'];
-        $user->country = $validated['country'];
-        $user->password = Hash::make($validated['password']);
-        $user->roles = json_encode($inputRoles);
-        $user->save();
+        
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'NIF' => $validated['NIF'],
+            'phone' => $validated['phone'],
+            'address' => $validated['address'],
+            'country' => $validated['country'],
+            'password' => Hash::make($validated['password']),
+            'role' => json_encode(array_map('intval', $validated['role'])), // <- solución importante
+        ]);
 
         return redirect()->route('registry.success')->with('success', '¡Registro completado con éxito!');
     }
+    
     public function success()
     {
         return view('registry.success');
