@@ -22,7 +22,7 @@ class UserTableSeeder extends Seeder
             'address' => 'Calle Mayor, 10, Madrid',
             'country' => 'España',
             'password' => Hash::make('AdminSecure123!'),
-            'roles' => json_encode([1, 2]), // Admin and Owner roles
+            'role' => json_encode([1]), // Admin and Owner roles
         ]);
 
         $owners = [
@@ -42,8 +42,8 @@ class UserTableSeeder extends Seeder
                 'phone' => $owner[3],
                 'address' => $owner[4],
                 'country' => 'Spain',
-                'password' => Hash::make('OwnerPass!' . random_int(100, 999)),
-                'roles' => json_encode([2]), // Owner role
+                'password' => Hash::make('12345678'),
+                'role' => json_encode([2]), // Owner role
             ]);
         }
 
@@ -62,11 +62,6 @@ class UserTableSeeder extends Seeder
 
         // Insert clients
         foreach ($clients as $index => $client) {
-            // Some clients will have multiple roles for variety
-            $roles = $index % 3 == 0 
-                ? json_encode([3, 2]) // Client and Owner 
-                : json_encode([3]); // Just Client
-
             DB::table('users')->insert([
                 'email' => $client[1],
                 'name' => $client[0],
@@ -75,7 +70,7 @@ class UserTableSeeder extends Seeder
                 'address' => $client[4],
                 'country' => $client[5],
                 'password' => Hash::make('ClientPass!' . random_int(100, 999)),
-                'roles' => $roles,
+                'role' => json_encode([3]), // Client role
             ]);
         }
     }

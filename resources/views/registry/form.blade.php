@@ -97,13 +97,13 @@
             </div>
 
             <div class="mb-3">
-                <label for="roles">¿Qué eres?</label>
-                <select name="roles[]" class="form-control" required>
+                <label for="role">¿Qué eres?</label>
+                <select name="role[]" class="form-control" required>
                     <option value="" disabled selected>Seleccionar rol</option>
-                    <option value="2" {{ old('roles.0') == 2 ? 'selected' : '' }}>Owner</option>
-                    <option value="3" {{ old('roles.0') == 3 ? 'selected' : '' }}>Client</option>
+                    <option value="2" {{ old('role.0') == 2 ? 'selected' : '' }}>Owner</option>
+                    <option value="3" {{ old('role.0') == 3 ? 'selected' : '' }}>Client</option>
                 </select>
-                @error('roles') <div class="text-danger">{{ $message }}</div> @enderror
+                @error('role') <div class="text-danger">{{ $message }}</div> @enderror
             </div>
 
             <button type="submit" class="btn btn-primary w-100">Registrarse</button>

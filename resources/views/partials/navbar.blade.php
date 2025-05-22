@@ -9,17 +9,18 @@
             {{-- Común para todos los usuarios logueados --}}
             <a class="nav-link" href="{{ route('profile.show') }}">Perfil</a>
 
-            @if(in_array(1, Auth::user()->roles ?? '[]')) {{-- Admin --}}
+            @if(in_array(1, json_decode(Auth::user()->role ?? '[]'))) {{-- Admin --}}
                 <a class="nav-link" href="/users">Usuarios</a>
-                <a class="nav-link" href="/properties">Propiedades</a>
+                <a class="nav-link" href="/properties/create">Publicar Propiedad</a>
+                <a class="nav-link" href="/properties">Mis propiedades</a>
                 <a class="nav-link" href="/rents">Alquileres</a>
                 <a class="nav-link" href="/roles">Roles</a>
                 <a class="nav-link" href="/reviews">Reseñas</a>
                 <a class="nav-link" href="/mis-reservas">Mis Reservas</a>
 
-            @elseif(in_array(2, auth()->user()->roles ?? '[]')) {{-- Propietario --}}
+            @elseif(in_array(2, json_decode(auth()->user()->role ?? '[]'))) {{-- Propietario --}}
                 <a class="nav-link" href="/properties/create">Publicar Propiedad</a>
-                <a class="nav-link" href="/my-properties">Mis Propiedades</a>
+                <a class="nav-link" href="/my-properties">Mis propiedades</a>
                 <a class="nav-link" href="/mis-reservas">Mis Reservas</a>
             @else {{-- Usuario general --}}
                 <a class="nav-link" href="/mis-reservas">Mis Reservas</a>
