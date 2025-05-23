@@ -63,7 +63,7 @@ class RentController extends Controller
             'guests' => $request->guests,
             'days' => $days,
             'total_price' => $totalPrice,
-            'status' => 'Pending',
+            'status' => 'Pendiente',
         ]);
 
         return redirect()->route('rents.index')->with('success', '¡Reserva creada con éxito!');
@@ -113,7 +113,7 @@ class RentController extends Controller
             'guests' => $request->guests,
             'days' => $days,
             'total_price' => $totalPrice,
-            'status' => 'Pending',
+            'status' => 'Pendiente',
         ]);
 
         return redirect()->route('rents.index')->with('success', '¡Reserva actualizada con éxito!');
@@ -128,7 +128,7 @@ class RentController extends Controller
     {
         $rent = Rent::findOrFail($id);
         $rent->delete();
-        return redirect()->route('rents.index');
+        return redirect()->route('rents.index')->with('success', '¡Reserva eliminada con éxito!');
     }
     public function misReservas()
     {

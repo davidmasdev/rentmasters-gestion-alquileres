@@ -2,20 +2,28 @@
 
 @section('content')
     <div class="container mx-auto p-4">
+        
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
             <h1 class="fs-1 mb-3">Reseñas</h1>
             <div class="col-md-6">
-                <a href="{{ route('users.create') }}" class="btn btn-primary mb-3">Añadir nueva reseña</a>
+                <a href="{{ route('reviews.create') }}" class="btn btn-primary mb-3">Añadir nueva reseña</a>
             </div>
 
         <div class="flex justify-center">
             <div class="w-full">
                 <div class="bg-white shadow-md rounded-lg p-4">
-                    @if (session('success'))
-                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4">
-                            {{ session('success') }}
-                        </div>
-                    @endif
-
+                   
                     @if ($reviews->count())
                         <div class="overflow-x-auto">
                             <table class="w-full border-collapse border border-gray-300">
@@ -155,7 +163,7 @@
                             @endif
                         </div>
                     @else
-                        <p class="text-center py-4 text-gray-600">No reviews found.</p>
+                        <p class="text-center py-4 text-gray-600">No se encuentran reseñas.</p>
                     @endif
                 </div>
             </div>

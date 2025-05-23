@@ -55,17 +55,17 @@
     <label class="form-label">Roles</label>
     <div class="form-check">
         <input class="form-check-input" type="checkbox" name="role[]" value="1" id="role_admin"
-               {{ isset($user) && in_array(1, $user->role) ? 'checked' : '' }}>
+               {{ isset($user) && in_array(1, json_decode($user->role)) ? 'checked' : '' }}>
         <label class="form-check-label" for="role_admin">Admin</label>
     </div>
     <div class="form-check">
         <input class="form-check-input" type="checkbox" name="role[]" value="2" id="role_owner"
-               {{ isset($user) && in_array(2, $user->role) ? 'checked' : '' }}>
+               {{ isset($user) && in_array(2, json_decode($user->role)) ? 'checked' : '' }}>
         <label class="form-check-label" for="role_owner">Propietario</label>
     </div>
     <div class="form-check">
         <input class="form-check-input" type="checkbox" name="role[]" value="3" id="role_client"
-               {{ isset($user) && in_array(3, $user->role) ? 'checked' : '' }}>
+               {{ isset($user) && in_array(3, json_decode($user->role)) ? 'checked' : '' }}>
         <label class="form-check-label" for="role_client">Cliente</label>
     </div>
     @error('role') <div class="text-danger">{{ $message }}</div> @enderror

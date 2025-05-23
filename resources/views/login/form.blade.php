@@ -3,10 +3,41 @@
 
 @section('content')
 <div class="container d-flex justify-content-center align-items-center vh-100">
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+    
     <div class="card shadow-sm" style="width: 400px;">
         <div class="card-body">
-            <div class="text-center mb-4">
-                <img src="placeholder-image.png" alt="Logo" class="img-fluid" style="width: 100px;">
+            <style>
+                .logo-container {
+                    text-align: center;
+                    margin-bottom: 1.5rem;
+                }
+
+                .logo-container img {
+                    height: 80px;
+                    cursor: pointer;
+                    transition: transform 0.2s ease;
+                }
+
+                .logo-container img:hover {
+                    transform: scale(1.05);
+                }
+            </style>
+
+            <div class="logo-container">
+                <a href="{{ url('/') }}">
+                    <img src="{{ asset('logo.png') }}" alt="Logo" style="height: 80px; width: 160px; border-radius: 8px; margin: auto;">
+                </a>
             </div>
             <h3 class="text-center mb-4">Iniciar sesión</h3>
             <form action="{{ url('login') }}" method="POST">

@@ -37,6 +37,6 @@ class LoginController extends Controller
     public function logout()
     {
         Auth::logout();
-        return redirect('/')->with('success', 'Sesión cerrada correctamente.');
+        return redirect('/')->with('success', 'Sesión cerrada con éxito.');
     }   
 }

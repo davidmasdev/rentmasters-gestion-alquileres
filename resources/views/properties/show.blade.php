@@ -2,6 +2,18 @@
 
 @section('content')
     <div class="container mx-auto p-6">
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+        
         <!-- Título de la página -->
         <p class="text-3xl font-bold text-black mb-6">{{ $property->title }}</p>
 
@@ -47,7 +59,7 @@
                 </div>
                 
                 <div class="mb-4">
-                    <h3 class="text-lg font-semibold">Available:</h3>
+                    <h3 class="text-lg font-semibold">Disponible:</h3>
                     <p class="text-gray-700">{{ $property->available ? 'Sí' : 'No' }}</p>
                 </div>
 

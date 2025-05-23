@@ -1,14 +1,20 @@
 @extends('layouts.app')
 
-@if(session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
-@endif
+@if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
 
 @section('content')
 <div class="container">
-    <h1 class="h2 mb-5">Tus propiedades</h1>
+    <h1 class="h2 mb-5">Mis propiedades</h1>
     <a href="{{ route('properties.create') }}" class="btn btn-primary mb-3">Publicar propiedad</a>
 
     @if($properties->isEmpty())

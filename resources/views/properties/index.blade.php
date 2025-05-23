@@ -1,10 +1,16 @@
 @extends('layouts.app')
 
-@if(session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
-@endif
+@if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
 
 @section('content')
 <div class="container">
@@ -52,7 +58,7 @@
                 <td>{{ number_format($property->meters, 1) }}</td>
                 <td>{{ $property->rooms }}</td>
                 <td>{{ $property->bathrooms }}</td>
-                <td>{{ $property->available ? 'Yes' : 'No' }}</td>
+                <td>{{ $property->available ? 'Sí' : 'No' }}</td>
                 <td>
                     <a href="{{ route('properties.show', $property) }}" class="btn btn-primary btn-sm">Ver</a>
                     <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">Editar</a>
