@@ -79,7 +79,7 @@
                     const total = days * guests * propertyPrice;
                     daysInput.value = days;
                     totalPriceInput.value = total.toFixed(2);
-                    pricePreview.value = `€${total.toFixed(2)} (${days} days × ${guests} guests × €${propertyPrice})`;
+                    pricePreview.value = `€${total.toFixed(2)} (${days} días × ${guests} huéspedes × ${propertyPrice}€)`;
                 } else {
                     daysInput.value = '';
                     totalPriceInput.value = '';

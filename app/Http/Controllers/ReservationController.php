@@ -41,7 +41,7 @@ public function store(Request $request)
     // Verificar si el usuario está autenticado
     if (!auth()->check()) {
         return redirect()->route('login.form')
-            ->with('error', 'You must be logged in to make a reservation.');
+            ->with('error', 'Tienes que estar logeado para hacer una reseva.');
     }
 
     // Validar disponibilidad
@@ -56,7 +56,7 @@ public function store(Request $request)
         })->exists();
 
     if ($exists) {
-        return back()->withErrors(['entryDate' => 'The property is not available in these dates.'])->withInput();
+        return back()->withErrors(['entryDate' => 'La propiedad no está disponible en estas fechas.'])->withInput();
     }
 
     try {
@@ -71,15 +71,15 @@ public function store(Request $request)
             'guests' => $request->guests,
             'total_price' => $request->total_price,
             'days' => $request->days,
-            'status' => 'Pending'  // Añadir el campo status con valor 'Pending'
+            'status' => 'Pendiente'  // Añadir el campo status con valor 'Pending'
         ]);
 
         // Cambiar la redirección a una ruta apropiada para reservaciones
         return redirect()->route('properties.show', $request->property_id)
-            ->with('success', 'Reservation created successfully.');
+            ->with('success', '¡Reserva creada con éxito!');
     } catch (\Exception $e) {
         \Log::error('Error al crear la reserva: ' . $e->getMessage());
-        return back()->withErrors(['general' => 'An error occurred while creating your reservation. Please try again.'])->withInput();
+        return back()->withErrors(['general' => 'Un error ocasionado mientras se creaba tu reserva. Por favor, inténtelo de nuevo.'])->withInput();
     }
 }
 

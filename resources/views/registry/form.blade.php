@@ -31,12 +31,9 @@
     <div class="form-container">
     <div class="logo-container">
         <a href="{{ url('/') }}">
-            <div style="height: 80px; width: 160px; background-color: #007bff; border-radius: 8px; margin: auto;">
-                <p class="text-white text-center m-0 pt-3">Logo</p>
-            </div>
+            <img src="{{ asset('logo.png') }}" alt="Logo" style="height: 80px; width: 160px; border-radius: 8px; margin: auto;">
         </a>
     </div>
-
 
         <h3 class="text-center mb-4">Registro de Usuario</h3>
 

@@ -18,7 +18,7 @@ class RegistryController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'NIF' => 'required|string|max:10|unique:users,NIF',
+            'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF',
             'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
             'address' => 'required|string|max:255',
             'country' => 'required|string|max:255',
@@ -38,7 +38,7 @@ class RegistryController extends Controller
             'role' => json_encode(array_map('intval', $validated['role'])), // <- solución importante
         ]);
 
-        return redirect()->route('registry.success')->with('success', '¡Registro completado con éxito!');
+        return redirect()->route('registry.success');
     }
     
     public function success()

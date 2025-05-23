@@ -12,29 +12,29 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
-    $query = User::query();
+        $query = User::query();
 
-    // Búsqueda
-    if ($request->has('search_field') && $request->filled('search_term')) {
-        $searchField = $request->search_field;
-        $searchTerm = $request->search_term;
+        // Búsqueda
+        if ($request->has('search_field') && $request->filled('search_term')) {
+            $searchField = $request->search_field;
+            $searchTerm = $request->search_term;
 
-        if (in_array($searchField, ['name', 'email'])) {
-            $query->where($searchField, 'like', "%{$searchTerm}%");
+            if (in_array($searchField, ['name', 'email'])) {
+                $query->where($searchField, 'like', "%{$searchTerm}%");
+            }
         }
-    }
 
-    // Orden
-    $sortBy = $request->get('sortBy', 'name');
-    $direction = $request->get('direction', 'asc');
+        // Orden
+        $sortBy = $request->get('sortBy', 'name');
+        $direction = $request->get('direction', 'asc');
 
-    // APLICAMOS el orden antes de paginar
-    $query->orderBy($sortBy, $direction);
+        // APLICAMOS el orden antes de paginar
+        $query->orderBy($sortBy, $direction);
 
-    // Paginación
-    $users = $query->paginate(10)->appends($request->all());
+        // Paginación
+        $users = $query->paginate(10)->appends($request->all());
 
-    return view('users.index', compact('users'));
+        return view('users.index', compact('users'));
     }
 
 
@@ -44,51 +44,41 @@ class UserController extends Controller
      * Show the form for creating a new resource.
      */
     public function create()
-{
-    return view('users.create');
-}
+    {
+        return view('users.create');
+    }
 
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-{
-
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|unique:users,email',
-        'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF',
-        'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
-        'address' => 'required|string|max:255',
-        'country' => 'required|string|max:255',
-        'password' => 'required|string|min:8',
-        'role' => 'required|array',
-    ]);
-    
-
-    $user = new \App\Models\User();
-    $user->name = $validated['name'];
-    $user->email = $validated['email'];
-    $user->NIF = $validated['NIF'];
-    $user->phone = $validated['phone'];
-    $user->address = $validated['address'];
-    $user->country = $validated['country'];
-    $user->password = Hash::make($validated['password']);
-    $user->role = json_encode($validated['role']);
-    $user->save();
-
-    return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
-    ->with('success', '!Usuario creado con éxito!');
-}
-
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
     {
-        //
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF',
+            'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
+            'address' => 'required|string|max:255',
+            'country' => 'required|string|max:255',
+            'password' => 'required|string|min:8',
+            'role' => 'required|array',
+        ]);
+
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'NIF' => $validated['NIF'],
+            'phone' => $validated['phone'],
+            'address' => $validated['address'],
+            'country' => $validated['country'],
+            'password' => Hash::make($validated['password']),
+            'role' => json_encode(array_map('intval', $validated['role'])), // <- solución importante
+        ]);
+
+        return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
+        ->with('success', '!Usuario creado con éxito!');
     }
 
     /**
@@ -113,7 +103,7 @@ class UserController extends Controller
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email,' . $id,
-        'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF' . $user->id,
+        'NIF' => 'required|regex:/^[0-9]{8}[A-Za-z]$/|unique:users,NIF,' . $user->id,
         'phone' => 'required|regex:/^\+?\d{1,3} ?\d{6,12}$/',
         'address' => 'required|string|max:255',
         'country' => 'required|string|max:255',
@@ -121,22 +111,36 @@ class UserController extends Controller
         'role' => 'required|array',
     ]);
     
+    $data = [
+        'name' => $validated['name'],
+        'email' => $validated['email'],
+        'NIF' => $validated['NIF'],
+        'phone' => $validated['phone'],
+        'address' => $validated['address'],
+        'country' => $validated['country'],
+        'role' => json_encode(array_map('intval', $validated['role'])),
+    ];
 
-    
-    $user->name = $validated['name'];
-    $user->email = $validated['email'];
-    $user->NIF = $validated['NIF'];
-    $user->phone = $validated['phone'];
-    $user->address = $validated['address'];
-    $user->country = $validated['country'];
-
-    // Solo cambiar si se envió nueva contraseña
     if (!empty($validated['password'])) {
-        $user->password = Hash::make($validated['password']);
+        $data['password'] = Hash::make($validated['password']);
     }
 
-    $user->role = json_encode($validated['role']);
-    $user->save();
+    $user->update($data);
+    
+    // $user->name = $validated['name'];
+    // $user->email = $validated['email'];
+    // $user->NIF = $validated['NIF'];
+    // $user->phone = $validated['phone'];
+    // $user->address = $validated['address'];
+    // $user->country = $validated['country'];
+
+    // // Solo cambiar si se envió nueva contraseña
+    // if (!empty($validated['password'])) {
+    //     $user->password = Hash::make($validated['password']);
+    // }
+
+    // $user->role = json_encode($validated['role']);
+    // $user->save();
 
     return redirect()->route('users.index', ['sortBy' => 'name', 'direction' => 'asc', 'page' => 1])
     ->with('success', '!Usuario actualizado con éxito!');

@@ -41,7 +41,7 @@ class UserTableSeeder extends Seeder
                 'NIF' => $owner[2],
                 'phone' => $owner[3],
                 'address' => $owner[4],
-                'country' => 'Spain',
+                'country' => 'España',
                 'password' => Hash::make('12345678'),
                 'role' => json_encode([2]), // Owner role
             ]);
