@@ -82,9 +82,9 @@ Route::middleware([\App\Http\Middleware\CheckAuthentication::class])->group(func
         Route::resource('reviews', ReviewController::class);
     });
 
-    Route::middleware([\App\Http\Middleware\CheckRole::class . ':1, 2'])->group(function () {
-        // Rutas solo para rol 2
+    Route::middleware([\App\Http\Middleware\CheckRole::class . ':1,2'])->group(function () {
         Route::get('/properties/create', [PropertyController::class, 'create'])->name('properties.create');
+        Route::post('/properties', [PropertyController::class, 'store'])->name('properties.store');
         Route::get('/properties/{property}/edit', [PropertyController::class, 'edit'])->name('properties.edit');
         Route::get('/my-properties', [PropertyController::class, 'personal'])->name('properties.personal');
     });
