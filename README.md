@@ -1,24 +1,60 @@
-## DSS-G03E03-ProyectoRentMasters
-Trabajo en grupo DSS
+# RentMasters
 
-El objetivo de este proyecto es desarrollar una aplicación web que permita a los usuarios encontrar y reservar alojamientos de manera sencilla y a los que se identifiquen como propietarios, gestionar sus pisos turísticos con la empresa RentMasters. 
+A holiday rental platform built as a team project for a university course on web application development
+(February–May 2025). Guests search for properties and book them; owners publish and manage their properties; an
+administrator manages users, roles, bookings and reviews.
 
-Actualmente la empresa RentMasters no cuenta con una plataforma multimedia ni web para gestionar ni las operaciones propias de los propietarios ni de los huéspedes. Se desea desarrollar una aplicación de gestión interna (intranet) que permita a todos los propietarios registrados trabajar con una base de datos centralizada para gestionar las propiedades que haya registrado en la plataforma y consultar los datos y operaciones de los alojamientos en los mismos.
+**PHP · Laravel 11 · Blade · Eloquent · MySQL · Tailwind CSS · Vite · PHPUnit**
 
-También se pretende añadir funcionalidades que permitan a los clientes consultar los pisos disponibles, sus fechas de disponibilidad, precios, tipo de piso, número de habitaciones y otras especificaciones, así como realizar reservas según sus necesidades.
+## Features
 
-La web pública permitirá, a parte de poder entrar  a la aplicación de gestión interna para propietarios, realizar las siguientes operaciones a los huéspedes:
-- Consulta de pisos por ciudad, fechas y precios. 
-- Consulta de pisos específicos pudiendo ver los detalles como fotos y características.
-- Reserva y pago de pisos para unas fechas y horarios concretos mediante registro previo.
-- Dejar valoraciones y comentarios sobre su experiencia.
+- **Guests:** search properties by text, maximum price, rooms and bathrooms, sort by price, paginated results,
+  property pages with their reviews, bookings and a "my bookings" page.
+- **Owners:** publish properties with photos, edit them and see them in "my properties".
+- **Administrators:** CRUD for users, roles, properties, bookings and reviews.
+- **Access control:** login and logout, an authentication middleware, and a role middleware that protects each
+  group of routes (admin, owner, guest).
 
-La aplicación de gestión interna permitirá a los propietarios de las viviendas acceder mediante un botón en la web pública una vez hayan iniciado sesión para realizar las siguientes gestiones: 
-- Gestión de viviendas: registrar y administrar sus propiedades (fotos, descripción, precio, disponibilidad).
-- Gestión de reservas: gestionar reservas recibidas y su calendario de ocupación.
-- Gestión de reseñas: ver las valoraciones y comentarios de los huéspedes, y responderlas.
+## Structure
 
-La aplicación de gestión interna está destinada a propietarios de alojamientos que desean alquilar propiedades por días, semanas o meses sin complicaciones y necesitan herramientas de administración como calendarios, gestión de precios y reseñas. 
+- `app/Http/Controllers`: 10 controllers (home and search, login, sign-up, profile, properties, bookings, reviews,
+  users, roles).
+- `app/Http/Middleware`: `CheckAuthentication` and `CheckRole`.
+- `app/Models`: `User`, `Role`, `Property`, `Rent` (booking) and `Review`, with Eloquent relationships.
+- `database/`: migrations and seeders with sample data.
+- `resources/views`: Blade templates styled with Tailwind CSS.
+- `tests/`: PHPUnit unit and feature tests.
 
-La web pública también está destinada a turistas o huéspedes que busquen alojamiento para vacaciones a corto plazo o estancias largas como cursos académicos o vivienda temporal, ofreciéndoles las herramientas necesarias para acotar su búsqueda de la mejor manera posible.
+## Running it
 
+You need PHP 8.2, Composer, Node.js and MySQL.
+
+```bash
+composer install
+npm install
+cp .env.example .env            # set your MySQL credentials
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link        # property photos
+npm run dev                     # in one terminal
+php artisan serve               # in another; open http://localhost:8000
+```
+
+The seeders create one test account per role:
+
+| Role | Email | Password |
+|---|---|---|
+| Administrator | admin@test.com | admin123 |
+| Owner | owner@test.com | owner123 |
+| Guest | user@test.com | user123 |
+
+Run the tests with `php artisan test`.
+
+## My part
+
+I'm David Mas ([@davidmasdev](https://github.com/davidmasdev); my university commits appear as `dma72-ua`). I built:
+
+- Login and logout, the authentication middleware and role-based route protection.
+- The search and filters on the home page, and pagination.
+- The reviews controller and views.
+- The navigation bar, the "my bookings" and "my properties" pages, and responsive layout fixes.
